@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png" />
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
-  <meta name="description" content="MOTH is a UK software studio. We build our own products: Crowdy, Bluntly, MothTrack, and ilmi." />
+  <meta name="description" content="MOTH is a UK software studio. We build our own products: Crowdy, Bluntly, MothTrack, ilmi and Vineroot." />
   <link rel="canonical" href="https://moth.solutions/" />
   <meta property="og:title" content="MOTH · Software studio" />
   <meta property="og:description" content="Software we're proud to stand behind. A UK software studio behind Crowdy and Bluntly." />
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
 <style>
 :root{
   --bg:#000;--text:#eef2ee;--muted:#98a098;--muted-2:#7a867d;
@@ -265,7 +265,17 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px;ma
 
 .tile .tx{line-height:1.25;white-space:nowrap;}
 .tile .tx small{margin-top:2px;}
-@media(max-width:680px),(min-width:901px) and (max-width:1180px){#mothtrack .tile,#ilmi .tile{display:none;}}
+#vineroot{--vr:#C4E27A;--vr-gold:#D6A531;}
+#vineroot .mt-title img{box-shadow:0 14px 40px -14px rgba(196,226,122,.4);}
+#vineroot .mt-title .logo{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.02em;}
+#vineroot .badge-appstore:hover{border-color:var(--vr);background:rgba(196,226,122,.08);}
+#vineroot .phone{cursor:default;}
+#vineroot .phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+#vineroot .stage::before{content:"";position:absolute;width:min(420px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(22,61,42,.75),rgba(196,226,122,.1) 50%,transparent 70%);filter:blur(30px);}
+#vineroot .tile .g{background:rgba(196,226,122,.16);color:var(--vr);}
+#vineroot .tile .g.au{background:rgba(214,165,49,.18);color:var(--vr-gold);}
+.vr-indep{margin-top:18px;font-size:12px;color:var(--muted);max-width:56ch;}
+@media(max-width:680px),(min-width:901px) and (max-width:1180px){#mothtrack .tile,#ilmi .tile,#vineroot .tile{display:none;}}
 
 /* STUDIO */
 #studio .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;}
@@ -357,7 +367,7 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
     </svg>MOTH
   </a>
   <div class="nav-links">
-    <a href="/crowdy/">Crowdy</a><a href="/bluntly/">Bluntly</a><a href="/mothtrack/">MothTrack</a><a href="/ilmi/">ilmi</a><a href="#studio">Studio</a><a href="#faq">FAQ</a>
+    <a href="/crowdy/">Crowdy</a><a href="/bluntly/">Bluntly</a><a href="/mothtrack/">MothTrack</a><a href="/ilmi/">ilmi</a><a href="/vineroot/">Vineroot</a><a href="#studio">Studio</a><a href="#faq">FAQ</a>
     <a href="#contact" class="nav-cta" data-magnet>Get in touch</a>
   </div>
 </nav></header>
@@ -386,7 +396,7 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <ul><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>OUR OWN PRODUCTS</li><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>OUR OWN PRODUCTS</li></ul>
+    <ul><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>VINEROOT</li><li>OUR OWN PRODUCTS</li><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>VINEROOT</li><li>OUR OWN PRODUCTS</li></ul>
   </div>
 
   <!-- CROWDY -->
@@ -576,6 +586,39 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
     </div>
   </section>
 
+  <!-- VINEROOT -->
+  <section class="block" id="vineroot">
+    <div class="wrap">
+      <div class="mt-title">
+        <img src="vineroot/icon.png" alt="" width="256" height="256" />
+        <span class="logo">Vineroot</span>
+        <span class="prod-tag">Coming to the App Store</span>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-copy">
+          <span class="eyebrow" style="color:var(--vr);">iPhone &middot; iPad &middot; Mac</span>
+          <h3 class="prod-h">Your Vine,<br/><span style="color:var(--vr);">organised</span>.</h3>
+          <div class="prod-tagline" style="color:var(--vr);">Items &middot; Reviews &middot; Gold progress.</div>
+          <p class="prod-desc">A private tracker for Amazon Vine reviewers, UK first. Track what you've ordered, the reviews you still owe and how close you are to Gold, all in one calm place. Free, with every feature for everyone. No account, no Amazon login, and no tracking.</p>
+          <div class="store-row">
+            <a class="badge-appstore" href="/vineroot/"><span><small>Read more</small>About Vineroot</span></a>
+          </div>
+          <p class="vr-indep">Vineroot is independent and is not affiliated with, endorsed by or sponsored by Amazon. Amazon and Amazon Vine are trademarks of Amazon.com, Inc. or its affiliates.</p>
+        </div>
+        <div class="stage">
+          <div class="phone" data-tilt>
+            <div class="screen"><img src="vineroot/screen-today.webp" alt="Vineroot's Today screen with sample data: 59 of 80 reviews towards Gold and an 88% review rate" width="603" height="1311" loading="lazy" /><span class="sheen"></span></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" width="700" height="1431" />
+          </div>
+          <div class="tile" data-par="0.5" style="top:8%;right:calc(50% + 136px);"><span class="g au">80</span><span class="tx">Reviews to Gold<small>Each 6-month period</small></span></div>
+          <div class="tile" data-par="1.1" style="top:24%;left:calc(50% + 136px);"><span class="g au">90%</span><span class="tx">Review rate<small>Tracked as you go</small></span></div>
+          <div class="tile" data-par="0.7" style="top:50%;left:calc(50% + 136px);"><span class="g">&pound;</span><span class="tx">Value received<small>Month, year, UK tax year</small></span></div>
+          <div class="tile" data-par="0.35" style="top:44%;right:calc(50% + 136px);"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><span class="tx">One-tap add<small>From the Amazon app</small></span></div>
+          <div class="tile" data-par="0.85" style="bottom:9%;left:calc(50% + 136px);"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11C12 7 9 5 5 5c0 4 3 6 7 6zM12 13c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/></svg></span><span class="tx">Your own iCloud<small>iPhone, iPad and Mac</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- STUDIO -->
   <section class="block" id="studio">
     <div class="wrap">
@@ -614,6 +657,9 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
         <div class="faq-cat">ilmi</div>
         <details class="qa"><summary>What is ilmi?</summary><div class="a">An iPhone app for learning Islam through short lessons, reading the Quran in Arabic with a translation in your language, and prayer times. The app is in 12 languages. It's on the <a href="https://apps.apple.com/app/id6821179603" target="_blank" rel="noopener" style="color:var(--accent-2);text-decoration:underline;text-underline-offset:3px;">App Store</a>, for iPhone. There's more on the <a href="/ilmi/" style="color:var(--accent-2);text-decoration:underline;text-underline-offset:3px;">ilmi page</a>.</div></details>
         <details class="qa"><summary>Is ilmi free?</summary><div class="a">The Quran and Prayer tabs are always free, along with the series you begin with, plus the first lesson of every other series, and the first two Medina levels. The rest of the lessons and Medina levels need ilmi Plus, a subscription through Apple.</div></details>
+        <div class="faq-cat">Vineroot</div>
+        <details class="qa"><summary>What is Vineroot?<span class="pl"></span></summary><div class="a">A free, private tracker for Amazon Vine reviewers, for iPhone, iPad and Mac. It tracks the items you've ordered, the reviews you still need to write and your progress towards Gold. Vineroot is independent and is not affiliated with, endorsed by or sponsored by Amazon.</div></details>
+        <details class="qa"><summary>Does Vineroot need my Amazon login?<span class="pl"></span></summary><div class="a">No. It never asks for your Amazon login, never signs in to Amazon, and we never receive anything you put in the app. Your data stays on your devices and in your own iCloud.</div></details>
         <div class="faq-cat">MOTH</div>
         <details class="qa"><summary>Does MOTH take client or agency work?<span class="pl"></span></summary><div class="a">No. MOTH is the trading name of AEA Solutions Ltd, and we build our own products, nothing else.</div></details>
         <details class="qa"><summary>What do you do with my data?<span class="pl"></span></summary><div class="a">We only handle what a product needs to work. Exactly what each one collects is in our <a href="https://moth.solutions/privacy.html" style="color:var(--accent-2);text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a>.</div></details>
@@ -625,12 +671,12 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
   <!-- CONTACT -->
   <section class="block" id="contact">
     <div class="wrap">
-      <div class="b-head"><h2>Reach out.</h2><p style="margin:12px auto 0;">Any questions about our company, Crowdy, Bluntly, MothTrack, or ilmi? Tell us what's up and we'll get back fast.</p></div>
+      <div class="b-head"><h2>Reach out.</h2><p style="margin:12px auto 0;">Any questions about our company, Crowdy, Bluntly, MothTrack, ilmi or Vineroot? Tell us what's up and we'll get back fast.</p></div>
       <form class="contact-form" id="contactForm">
         <div class="cf-grid">
           <div class="cf-field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
           <div class="cf-field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
-          <div class="cf-field full"><label for="cf-product">Which product?</label><select id="cf-product" name="product"><option>Crowdy</option><option>Bluntly (Chrome extension)</option><option>MothTrack</option><option>ilmi</option><option>General question</option></select></div>
+          <div class="cf-field full"><label for="cf-product">Which product?</label><select id="cf-product" name="product"><option>Crowdy</option><option>Bluntly (Chrome extension)</option><option>MothTrack</option><option>ilmi</option><option>Vineroot</option><option>General question</option></select></div>
           <div class="cf-field full"><label for="cf-message">How can we help?</label><textarea id="cf-message" name="message" placeholder="Describe the issue or question…" required></textarea></div>
           <div class="cf-submit"><button type="submit" class="btn solid" data-magnet>Send message</button><span class="cf-note" id="cfNote">Opens your email app, pre-filled. Prefer direct? <a href="mailto:help@moth.solutions">help@moth.solutions</a></span></div>
         </div>

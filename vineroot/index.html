@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vineroot · Amazon Vine tracker for iPhone, iPad and Mac</title>
+<meta name="description" content="Vineroot is a free, private tracker for Amazon Vine reviewers: items, reviews and Gold progress in one calm place. For iPhone, iPad and Mac. Not affiliated with Amazon." />
+<link rel="canonical" href="https://moth.solutions/vineroot/" />
+<meta property="og:title" content="Vineroot · Your Vine, organised." />
+<meta property="og:description" content="Items, reviews and Gold progress in one calm place. Free, private, for iPhone, iPad and Mac." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://moth.solutions/vineroot/" />
+<meta property="og:site_name" content="MOTH" />
+<link rel="icon" type="image/png" sizes="256x256" href="/vineroot/icon.png" />
+<link rel="apple-touch-icon" href="/vineroot/icon.png" />
+<meta name="theme-color" content="#0F2C1E" />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Space+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0F2C1E;--panel:#163D2A;--text:#F4F1E4;--muted:rgba(244,241,228,.74);--muted-2:rgba(244,241,228,.58);
+    --leaf:#C4E27A;--gold:#D6A531;--line:rgba(196,226,122,.18);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;
+    --s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--section-y:96px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-radius:4px;}
+  .wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 28px;}
+  header{position:sticky;top:0;z-index:5;background:rgba(15,44,30,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .home{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);letter-spacing:.08em;font-size:13px;}
+  .home svg{width:24px;height:24px;}
+  .back{font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .back:hover{color:var(--leaf);}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);}
+
+  .hero{padding-top:72px;padding-bottom:var(--section-y);}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s7);align-items:center;}
+  .id{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:var(--s6);}
+  .id img{width:64px;height:64px;border-radius:22%;box-shadow:0 14px 40px -14px rgba(0,0,0,.6);}
+  .id .name{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.01em;}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf);border:1px solid rgba(196,226,122,.4);border-radius:999px;padding:6px 12px;}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;}
+  h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em;line-height:1;}
+  .lede{color:var(--muted);font-size:clamp(17px,1.9vw,19px);max-width:46ch;margin-top:var(--s5);}
+  .lede strong{color:var(--text);font-weight:500;}
+  .status{margin-top:var(--s6);font-family:var(--serif);font-weight:600;font-size:19px;display:flex;align-items:center;gap:12px;}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;}
+  .status small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);}
+  .stage{position:relative;display:grid;place-items:center;}
+  .stage::before{content:"";position:absolute;width:min(420px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(196,226,122,.16),rgba(22,61,42,.4) 50%,transparent 70%);filter:blur(30px);}
+  .phone{position:relative;width:min(300px,76vw);aspect-ratio:1350/2760;border-radius:16%/7.8%;box-shadow:0 50px 110px rgba(0,0,0,.5);isolation:isolate;}
+  .phone .screen{position:absolute;left:5.333%;top:2.5%;width:89.334%;height:95%;border-radius:11.5%/5.3%;overflow:hidden;background:#EEF1E8;}
+  .phone .screen img{display:block;width:100%;height:100%;object-fit:cover;}
+  .phone .bezel{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;}
+
+  section{padding:var(--section-y) 0;border-top:1px solid var(--line);}
+  h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.015em;line-height:1.08;margin-top:var(--s3);max-width:20ch;}
+  .intro{color:var(--muted);font-size:17px;max-width:58ch;margin-top:var(--s4);}
+
+  .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s7);margin-top:var(--s7);}
+  .feat div{padding:22px 0;border-top:1px solid var(--line);}
+  .feat h3{font-size:22px;letter-spacing:-.005em;}
+  .feat p{color:var(--muted);font-size:15px;margin-top:6px;max-width:46ch;}
+
+  .gold{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:center;}
+  .rules{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6);}
+  .rules li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;}
+  .rules b{display:block;font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.05;color:var(--gold);font-variant-numeric:tabular-nums;}
+  .rules span{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .fine{color:var(--muted-2);font-size:13px;margin-top:var(--s4);max-width:56ch;}
+
+  .priv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s7);align-items:start;}
+  .facts{list-style:none;border-top:1px solid var(--line);}
+  .facts li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px;}
+  .facts b{color:var(--text);font-weight:500;}
+  .link{color:var(--leaf);text-decoration:underline;text-underline-offset:3px;}
+
+  .faq{max-width:760px;margin-top:var(--s7);border-top:1px solid var(--line);}
+  details{border-bottom:1px solid var(--line);}
+  summary{list-style:none;cursor:pointer;padding:20px 0;font-family:var(--serif);font-weight:500;font-size:20px;display:flex;justify-content:space-between;gap:16px;align-items:center;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";font-family:var(--mono);color:var(--leaf);font-size:18px;flex:none;}
+  details[open] summary::after{content:"\2212";}
+  details p{color:var(--muted);font-size:15px;padding:0 0 22px;max-width:62ch;}
+
+  .contact{display:inline-flex;align-items:center;gap:10px;margin-top:var(--s6);background:var(--leaf);color:#0F2C1E;font-weight:500;font-size:16px;border-radius:999px;padding:13px 22px;transition:background .2s ease;}
+  .contact:hover{background:#d4ec95;}
+
+  .indep{border-top:1px solid var(--line);padding:28px 0;}
+  .indep p{color:var(--muted-2);font-size:13px;max-width:80ch;}
+  footer{border-top:1px solid var(--line);padding:30px 0;}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px 26px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted-2);}
+  footer nav{display:flex;gap:20px;flex-wrap:wrap;}
+  footer a:hover{color:var(--leaf);}
+
+  @media(max-width:860px){
+    :root{--section-y:68px;}
+    .hero{padding-top:44px;}
+    .hero-grid,.priv,.gold{grid-template-columns:minmax(0,1fr);}
+    .feat{grid-template-columns:minmax(0,1fr);}
+  }
+  @media(max-width:520px){.wrap{padding:0 16px;}.rules{grid-template-columns:minmax(0,1fr);}}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="home" href="/" aria-label="MOTH home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 11.5C16 11.5 12.5 6 7.5 6.5C3.5 7 3 12.5 5 16C6.8 19 12 18.5 16 15.5" stroke="#F4F1E4" stroke-width="1.6"/>
+      <path d="M16 11.5C16 11.5 19.5 6 24.5 6.5C28.5 7 29 12.5 27 16C25.2 19 20 18.5 16 15.5" stroke="#F4F1E4" stroke-width="1.6"/>
+      <path d="M16 15.5C13 16.5 11 19 12 22.5C12.6 24.6 14.5 25.5 16 24" stroke="#F4F1E4" stroke-width="1.5"/>
+      <path d="M16 15.5C19 16.5 21 19 20 22.5C19.4 24.6 17.5 25.5 16 24" stroke="#F4F1E4" stroke-width="1.5"/>
+      <line x1="16" y1="10.5" x2="16" y2="24" stroke="#F4F1E4" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="16" cy="10" r="2.1" fill="#C4E27A"/>
+    </svg>MOTH
+  </a>
+  <a class="back" href="/">&larr; moth.solutions</a>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="id">
+          <img src="/vineroot/icon.png" alt="" width="256" height="256" />
+          <span class="name">Vineroot</span>
+          <span class="tag">iPhone &middot; iPad &middot; Mac</span>
+        </div>
+        <h1>Your Vine, organised.</h1>
+        <p class="lede">Items, reviews and Gold progress in one calm place. <strong>A private tracker for Amazon Vine reviewers</strong>, built for the UK first. Free, with every feature for everyone.</p>
+        <div class="status"><i></i><span>Coming to the App Store<small>One app for iPhone, iPad and Mac.</small></span></div>
+      </div>
+      <div class="stage">
+        <div class="phone"><div class="screen"><img src="/vineroot/screen-today.webp" alt="Vineroot's Today screen with sample data: 59 of 80 reviews towards Gold, an 88% review rate and 62 days left in the period" width="603" height="1311" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" width="700" height="1431" /></div>
+      </div>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <span class="mono">What it does</span>
+    <h2>Everything you've ordered, and every review you owe.</h2>
+    <div class="feat">
+      <div><h3>Today</h3><p>Your progress towards Gold, your review rate and the days left in the evaluation period, the moment you open the app.</p></div>
+      <div><h3>Add from the Amazon app</h3><p>Tap Share on a product in the Amazon app, then Vineroot. The item is added in one tap.</p></div>
+      <div><h3>Import from screenshots</h3><p>Take screenshots of your Vine orders page and import a whole batch at once. The screenshots are read on your device.</p></div>
+      <div><h3>Every item, start to finish</h3><p>Follow each item from ordered to arrived, reviewed and accepted, so nothing slips through.</p></div>
+      <div><h3>Insights</h3><p>The value you've received by month, year and UK tax year, plus your categories and review habits.</p></div>
+      <div><h3>Widgets, Siri and reminders</h3><p>Home Screen widgets, Siri shortcuts and review reminders, so the next review is never far away.</p></div>
+      <div><h3>On all your devices</h3><p>One app for iPhone, iPad and Mac. It syncs between your own devices through your own iCloud.</p></div>
+      <div><h3>Free, with a tip jar</h3><p>Every feature is free for everyone. If Vineroot helps, there's an optional tip jar. Tips unlock nothing.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap gold">
+    <div>
+      <span class="mono">Gold, at a glance</span>
+      <h2>Know where you stand before the period ends.</h2>
+      <p class="intro">Amazon's Gold tier asks for a number of reviews and a review rate in each evaluation period. Vineroot keeps count as you go and shows what's left to do.</p>
+      <ul class="rules">
+        <li><b>80</b><span>reviews in the period</span></li>
+        <li><b>90%</b><span>review rate</span></li>
+        <li><b>6</b><span>months per evaluation period</span></li>
+      </ul>
+      <p class="fine">These are Amazon's Gold thresholds at the time of writing. Amazon can change its rules, so they're defaults you can edit in the app, and Vineroot's figures are estimates based on what you enter.</p>
+    </div>
+    <div class="stage">
+      <div class="phone"><div class="screen"><img src="/vineroot/screen-insights.webp" alt="Vineroot's Insights screen with sample data: total value received and a breakdown by category" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" width="700" height="1431" /></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap priv">
+    <div>
+      <span class="mono">Privacy</span>
+      <h2>Vineroot collects no data.</h2>
+      <p class="intro">We never receive, see or store anything you put in the app. Here's where it lives instead.</p>
+    </div>
+    <ul class="facts">
+      <li><b>No account, no Amazon login.</b> Vineroot never asks for your Amazon login, never signs in to Amazon, and never reads or scrapes Amazon pages on its own.</li>
+      <li><b>On your devices and in your own iCloud.</b> Your items, reviews, notes, photos and settings are stored on your device and, if you use iCloud, in your own private iCloud database so they sync. We can't access them.</li>
+      <li><b>Screenshots are read on your device.</b> Imports use Apple's built-in text recognition. Nothing is uploaded.</li>
+      <li><b>No analytics, tracking or ads.</b> There are no third-party SDKs in the app.</li>
+      <li><b>Sharing from Amazon.</b> Vineroot may contact Amazon directly from your device to follow a short link and fetch the product picture. You can turn picture fetching off in Settings.</li>
+      <li>Full details are in the <a class="link" href="/privacy.html#vineroot">Privacy Policy</a>.</li>
+    </ul>
+  </div></section>
+
+  <section><div class="wrap">
+    <span class="mono">Questions</span>
+    <h2>Before you ask.</h2>
+    <div class="faq">
+      <details><summary>Is Vineroot free?</summary><p>Yes. Every feature is free for everyone. There's an optional tip jar with five tip sizes. Tips are voluntary and unlock nothing.</p></details>
+      <details><summary>Is Vineroot made by Amazon?</summary><p>No. Vineroot is independent and is not affiliated with, endorsed by or sponsored by Amazon. It's made by MOTH, the trading name of AEA Solutions Ltd.</p></details>
+      <details><summary>Does it need my Amazon login?</summary><p>No. Vineroot never asks for your Amazon login and never signs in to Amazon. You add items yourself, by sharing from the Amazon app or importing screenshots of your Vine orders page.</p></details>
+      <details><summary>Which devices does it work on?</summary><p>iPhone, iPad and Mac. It's one app from the App Store, and it syncs between your own devices through your own iCloud.</p></details>
+      <details><summary>Are the Gold figures official?</summary><p>No. Gold thresholds, review rates, evaluation dates and value totals are estimates based on what you enter and on defaults you can change. Amazon's rules change, and only Amazon decides your tier.</p></details>
+      <details><summary>Is the UK tax year total tax advice?</summary><p>No. Value totals, including UK tax year totals, are for your own records. They aren't tax, legal or financial advice.</p></details>
+      <details><summary>Where is my data kept?</summary><p>On your device and, if you use iCloud, in your own private iCloud database. We never receive it, so there's nothing for us to delete or send you.</p></details>
+    </div>
+  </div></section>
+
+  <section id="support"><div class="wrap">
+    <span class="mono">Support</span>
+    <h2>Need a hand?</h2>
+    <ul class="facts" style="max-width:760px;margin-top:var(--s6);">
+      <li><b>Add an item from Amazon.</b> In the Amazon app, tap Share on a product, then choose Vineroot.</li>
+      <li><b>Try it with sample data.</b> Choose Explore with sample data on the last setup screen, or go to Settings and choose Load sample data.</li>
+      <li><b>Stop fetching product pictures.</b> Turn picture fetching off in Vineroot's Settings.</li>
+      <li><b>Delete your data.</b> Delete items in the app, or delete the app. To remove the iCloud copy, go to Settings &rarr; [your name] &rarr; iCloud &rarr; Manage Storage &rarr; Vineroot.</li>
+      <li><b>Refund a tip.</b> Tips are processed by Apple, so refunds go through <a class="link" href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+    </ul>
+    <p class="intro">Anything else? Send us a message and a real person will reply.</p>
+    <a class="contact" href="/#contact">Contact us</a>
+  </div></section>
+</main>
+
+<div class="indep"><div class="wrap">
+  <p>Vineroot is independent and is not affiliated with, endorsed by or sponsored by Amazon. Amazon and Amazon Vine are trademarks of Amazon.com, Inc. or its affiliates.</p>
+</div></div>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 AEA Solutions Ltd &middot; Registered in England</span>
+  <nav aria-label="Legal">
+    <a href="/privacy.html#vineroot">Privacy Policy</a>
+    <a href="/terms.html#vineroot">Terms</a>
+    <a href="#support">Support</a>
+    <a href="/#contact">Contact us</a>
+  </nav>
+</div></footer>
+</body>
+</html>
