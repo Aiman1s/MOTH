@@ -2,13 +2,154 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex" />
-  <meta http-equiv="refresh" content="0; url=/privacy.html#vineroot" />
-  <link rel="canonical" href="https://moth.solutions/privacy.html#vineroot" />
-  <title>Vineroot privacy</title>
-  <script>location.replace("/privacy.html#vineroot");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vineroot Privacy Policy - MOTH</title>
+  <meta name="description" content="How AEA Solutions Ltd handles your information in Vineroot." />
+  <link rel="canonical" href="https://moth.solutions/vineroot/privacy/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#000; --text:#eef2ee; --muted:#828b82; --accent:#2ea863; --border:rgba(120,170,135,0.12);
+      --display:"Space Grotesk",sans-serif; --body:"Inter",sans-serif; --mono:"Space Mono",monospace; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.7; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:760px; margin:0 auto; padding:0 32px; }
+    header { border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(12px); }
+    nav { display:flex; align-items:center; justify-content:space-between; height:70px; }
+    .mark { display:inline-flex; align-items:center; gap:11px; font-family:var(--display); font-weight:600; font-size:19px; letter-spacing:0.06em; color:var(--text); text-decoration:none; }
+    .mark .dot { width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+    .back { font-family:var(--mono); font-size:13px; color:var(--muted); text-decoration:none; }
+    .back:hover { color:var(--accent); }
+    main { padding:72px 0 100px; }
+    .eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); }
+    h1 { font-family:var(--display); font-weight:600; font-size:clamp(34px,6vw,52px); letter-spacing:-0.03em; margin:16px 0 10px; }
+    .updated { font-family:var(--mono); font-size:13px; color:var(--muted); margin-bottom:40px; }
+    h2 { font-family:var(--display); font-weight:600; font-size:22px; letter-spacing:-0.01em; margin:42px 0 12px; }
+    h3 { font-family:var(--display); font-weight:500; font-size:17px; letter-spacing:-0.01em; margin:26px 0 8px; color:var(--text); }
+    p, li { color:#c8cec8; font-size:16px; }
+    ul { margin:10px 0 10px 22px; }
+    li { margin-bottom:6px; }
+    strong { color:var(--text); font-weight:600; }
+    a.inline { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+    .divider { border:none; border-top:1px solid var(--border); margin:48px 0; }
+    .note { border-left:2px solid var(--accent); background:rgba(46,168,99,0.06); padding:14px 18px; margin:24px 0; font-size:14px; color:var(--muted); border-radius:0 8px 8px 0; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { font-family:var(--mono); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+    td { color:#c8cec8; }
+    td:first-child { color:var(--text); font-weight:500; }
+    .table-scroll { overflow-x:auto; }
+    table.glance td:first-child { width:38%; }
+    .app-head { display:flex; align-items:center; gap:14px; }
+    .app-head img { width:52px; height:52px; border-radius:12px; flex:none; }
+    .app-head .eyebrow { line-height:1.3; }
+    .scope { font-size:14px; color:var(--muted); margin-top:18px; }
+    .scope a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+    footer .links { display:flex; gap:18px; flex-wrap:wrap; }
+    main .wrap > p + p { margin-top:14px; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+    footer { border-top:1px solid var(--border); padding:34px 0; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    footer p, footer a { font-family:var(--mono); font-size:12px; color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--accent); }
+  </style>
 </head>
-<body style="background:#0F2C1E;color:#F4F1E4;font-family:system-ui,sans-serif;padding:40px;text-align:center;">
-  Continue to <a href="/privacy.html#vineroot" style="color:#C4E27A;">Vineroot privacy</a>.
+<body>
+  <header><nav class="wrap">
+    <a class="mark" href="/"><span class="dot"></span>MOTH</a>
+    <a class="back" href="/privacy.html">← All apps</a>
+  </nav></header>
+
+  <main><div class="wrap">
+    <div class="app-head"><img src="/vineroot/icon.png" alt="" width="52" height="52" /><span class="eyebrow">Vineroot</span></div>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 18 December 2026</p>
+
+    <p>This Privacy Policy explains how <strong>AEA Solutions Ltd</strong> ("AEA Solutions", "we", "us", "our") handles your information when you use <strong>Vineroot</strong>, a private tracker for Amazon Vine reviewers, for iPhone, iPad and Mac.</p>
+    <p>AEA Solutions Ltd is a company registered in England and Wales (registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ) and is the data controller responsible for your personal data under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+    <p class="scope">This policy covers Vineroot only. Each of our apps has its own: <a href="/privacy.html">see all apps</a>.</p>
+
+    <hr class="divider" />
+
+    <h2>1. Summary</h2>
+    <div class="table-scroll">
+    <table class="glance">
+      <tbody>
+        <tr><td>Accounts required</td><td>No</td></tr>
+        <tr><td>Personal data collected</td><td>None. What you enter is stored on your devices and in your own iCloud, if you use it</td></tr>
+        <tr><td>Data leaves your device</td><td>Only to your own private iCloud, if you use it, and to Amazon when following a shared short link or fetching a product picture; see Section 2.5</td></tr>
+        <tr><td>Analytics / advertising trackers</td><td>None</td></tr>
+        <tr><td>Data sold for money</td><td>No</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>2. How Vineroot handles your data</h2>
+    <p>Vineroot is a private tracker for Amazon Vine reviewers, for iPhone, iPad and Mac.</p>
+    <p><strong>The short version: Vineroot collects no data. We never receive, see or store anything you put in the app.</strong></p>
+    <p>Vineroot is independent and is not affiliated with, endorsed by or sponsored by Amazon. Amazon and Amazon Vine are trademarks of Amazon.com, Inc. or its affiliates.</p>
+
+    <h3>2.1 No account</h3>
+    <p>Vineroot has no account and no sign-in. It never asks for your Amazon login, never signs in to Amazon, and never reads or scrapes Amazon pages on its own.</p>
+
+    <h3>2.2 Where your information is kept</h3>
+    <p>Everything you enter, including items, reviews, notes, photos and settings, is stored on your device. If you use iCloud, it is also stored in your own private iCloud database (Apple CloudKit), so that it syncs between your devices. We cannot access it.</p>
+
+    <h3>2.3 No analytics, tracking or ads</h3>
+    <p>Vineroot has no analytics, no tracking and no ads, and it contains no third-party SDKs.</p>
+
+    <h3>2.4 Importing from screenshots</h3>
+    <p>When you import screenshots, the images are read on your device using Apple's built-in text recognition. Nothing is uploaded.</p>
+
+    <h3>2.5 Sharing from Amazon</h3>
+    <p>When you share a product to Vineroot from Amazon, the app saves the product name, link, ASIN (Amazon's product ID) and picture. It may contact Amazon directly from your device to follow a short link (such as amzn.eu) and to fetch the product picture. You can turn picture fetching off in Settings. These requests go to Amazon, not to us, and Amazon's own privacy policy covers them.</p>
+
+    <h3>2.6 Other features</h3>
+    <ul>
+      <li><strong>Copy for AI</strong> only copies a prompt to your clipboard. Nothing is sent to any AI service.</li>
+      <li><strong>Reminders</strong> are local notifications set up on your device. There is no push server.</li>
+      <li><strong>On Mac</strong>, the optional inbox folder is local only.</li>
+    </ul>
+
+    <h3>2.7 Tips</h3>
+    <p>Vineroot is free. The optional tip jar is processed entirely by Apple. We receive no payment details, only Apple's standard anonymous sales reports.</p>
+
+    <h3>2.8 Deleting your data</h3>
+    <p>Delete items in the app, or delete the app. To remove the iCloud copy, go to Settings &rarr; [your name] &rarr; iCloud &rarr; Manage Storage &rarr; Vineroot. We hold nothing, so there is nothing to request from us.</p>
+
+    <h2>3. Services Vineroot uses</h2>
+    <p>Vineroot sends nothing to us. It works with these services, under their own terms and privacy policies:</p>
+    <ul>
+      <li><strong>Apple App Store</strong>: app distribution, and tips, which are processed entirely by Apple. If you use iCloud, Vineroot's data is kept in your own private iCloud database (Apple CloudKit), which we cannot access.</li>
+      <li><strong>Amazon</strong>: when you share a product to Vineroot, the app may contact Amazon directly from your device to follow a short link and to fetch the product picture, as described in Section 2.5. These requests go to Amazon, not to us, and Amazon's own privacy policy covers them.</li>
+    </ul>
+
+    <h2>4. Legal bases (UK GDPR)</h2>
+    <p>Vineroot sends us no personal data, so we process none through it. For tips we receive only Apple's standard anonymous sales reports.</p>
+
+    <h2>5. Your rights</h2>
+    <p>Under UK GDPR you have the right to: access your personal data; correct it; delete it; restrict or object to processing; data portability; and withdraw consent where we rely on it. To exercise any right concerning data controlled by AEA Solutions, contact us at the details below, and we will respond within one month. We hold nothing from Vineroot, so there is nothing to request from us; Section 2.8 explains how to delete it yourself.</p>
+    <p>You also have the right to complain to the Information Commissioner's Office (ICO): <a class="inline" href="https://ico.org.uk">ico.org.uk</a>.</p>
+
+    <h2>6. Children</h2>
+    <p>Vineroot is not aimed at children. Amazon Vine members are adults.</p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>We may update this policy from time to time, for example when we add features to Vineroot. We will update the "Last updated" date above and, for material changes, provide a more prominent notice (for example, in the app).</p>
+
+    <h2>8. Contact us</h2>
+    <p>For questions about Vineroot, use our <a class="inline" href="/#contact">Contact us</a> page.</p>
+    <p><strong>AEA Solutions Ltd</strong><br />
+    7 Woodvale Grove, Bolton, England, BL3 3HQ</p>
+  </div></main>
+
+  <footer><div class="wrap">
+    <p>© 2026 AEA Solutions Ltd.</p>
+    <div class="links"><a href="/vineroot/terms/">Vineroot Terms &amp; Conditions</a><a href="/vineroot/">Vineroot</a><a href="/privacy.html">All apps</a></div>
+  </div></footer>
 </body>
 </html>

@@ -2,13 +2,190 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex" />
-  <meta http-equiv="refresh" content="0; url=/privacy.html#mothtrack" />
-  <link rel="canonical" href="https://moth.solutions/privacy.html#mothtrack" />
-  <title>MothTrack privacy</title>
-  <script>location.replace("/privacy.html#mothtrack");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MothTrack Privacy Policy - MOTH</title>
+  <meta name="description" content="How AEA Solutions Ltd handles your information in MothTrack." />
+  <link rel="canonical" href="https://moth.solutions/mothtrack/privacy/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#000; --text:#eef2ee; --muted:#828b82; --accent:#2ea863; --border:rgba(120,170,135,0.12);
+      --display:"Space Grotesk",sans-serif; --body:"Inter",sans-serif; --mono:"Space Mono",monospace; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.7; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:760px; margin:0 auto; padding:0 32px; }
+    header { border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(12px); }
+    nav { display:flex; align-items:center; justify-content:space-between; height:70px; }
+    .mark { display:inline-flex; align-items:center; gap:11px; font-family:var(--display); font-weight:600; font-size:19px; letter-spacing:0.06em; color:var(--text); text-decoration:none; }
+    .mark .dot { width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+    .back { font-family:var(--mono); font-size:13px; color:var(--muted); text-decoration:none; }
+    .back:hover { color:var(--accent); }
+    main { padding:72px 0 100px; }
+    .eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); }
+    h1 { font-family:var(--display); font-weight:600; font-size:clamp(34px,6vw,52px); letter-spacing:-0.03em; margin:16px 0 10px; }
+    .updated { font-family:var(--mono); font-size:13px; color:var(--muted); margin-bottom:40px; }
+    h2 { font-family:var(--display); font-weight:600; font-size:22px; letter-spacing:-0.01em; margin:42px 0 12px; }
+    h3 { font-family:var(--display); font-weight:500; font-size:17px; letter-spacing:-0.01em; margin:26px 0 8px; color:var(--text); }
+    p, li { color:#c8cec8; font-size:16px; }
+    ul { margin:10px 0 10px 22px; }
+    li { margin-bottom:6px; }
+    strong { color:var(--text); font-weight:600; }
+    a.inline { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+    .divider { border:none; border-top:1px solid var(--border); margin:48px 0; }
+    .note { border-left:2px solid var(--accent); background:rgba(46,168,99,0.06); padding:14px 18px; margin:24px 0; font-size:14px; color:var(--muted); border-radius:0 8px 8px 0; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { font-family:var(--mono); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+    td { color:#c8cec8; }
+    td:first-child { color:var(--text); font-weight:500; }
+    .table-scroll { overflow-x:auto; }
+    table.glance td:first-child { width:38%; }
+    .app-head { display:flex; align-items:center; gap:14px; }
+    .app-head img { width:52px; height:52px; border-radius:12px; flex:none; }
+    .app-head .eyebrow { line-height:1.3; }
+    .scope { font-size:14px; color:var(--muted); margin-top:18px; }
+    .scope a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+    footer .links { display:flex; gap:18px; flex-wrap:wrap; }
+    main .wrap > p + p { margin-top:14px; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+    footer { border-top:1px solid var(--border); padding:34px 0; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    footer p, footer a { font-family:var(--mono); font-size:12px; color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--accent); }
+  </style>
 </head>
-<body style="background:#000;color:#9aa5ad;font-family:system-ui,sans-serif;padding:40px;text-align:center;">
-  Continue to <a href="/privacy.html#mothtrack" style="color:#8fdcfa;">MothTrack privacy</a>.
+<body>
+  <header><nav class="wrap">
+    <a class="mark" href="/"><span class="dot"></span>MOTH</a>
+    <a class="back" href="/privacy.html">← All apps</a>
+  </nav></header>
+
+  <main><div class="wrap">
+    <div class="app-head"><img src="/mothtrack/icon.png" alt="" width="52" height="52" /><span class="eyebrow">MothTrack</span></div>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 18 December 2026</p>
+
+    <p>This Privacy Policy explains how <strong>AEA Solutions Ltd</strong> ("AEA Solutions", "we", "us", "our") collects, uses, and protects your information when you use <strong>MothTrack</strong>, a personal net worth tracker app for iPhone.</p>
+    <p>AEA Solutions Ltd is a company registered in England and Wales (registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ) and is the data controller responsible for your personal data under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+    <p class="scope">This policy covers MothTrack only. Each of our apps has its own: <a href="/privacy.html">see all apps</a>.</p>
+
+    <hr class="divider" />
+
+    <h2>1. Summary</h2>
+    <div class="table-scroll">
+    <table class="glance">
+      <tbody>
+        <tr><td>Accounts required</td><td>No</td></tr>
+        <tr><td>Personal data collected</td><td>Purchase and related technical data via RevenueCat. Your financial records are stored on your device and are not sent to us</td></tr>
+        <tr><td>Data leaves your device</td><td>Purchase and related technical data, to RevenueCat and Apple. Financial records are never sent to us. They are included in your iPhone's own backup, which may be iCloud Backup, and in any backup file you export</td></tr>
+        <tr><td>Analytics / advertising trackers</td><td>No advertising; see Section 2.5</td></tr>
+        <tr><td>Data sold for money</td><td>No</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>2. How MothTrack handles your data</h2>
+    <p>MothTrack is a personal net worth tracker for iPhone. It is available on the App Store. MothTrack has no user accounts: there is no sign-up, login, or MothTrack account held on our servers.</p>
+
+    <h3>2.1 Your financial records are stored on your device</h3>
+    <p>The information you enter into MothTrack is stored on your iPhone. <strong>We do not collect or receive it: we do not operate a server it is sent to, and we cannot see, access, or restore it.</strong> This includes:</p>
+    <ul>
+      <li>account names and types, balances, assets and liabilities, balance history, and contribution entries;</li>
+      <li>monthly notes;</li>
+      <li>your date of birth, which the app asks for during setup and uses only to show progress by age;</li>
+      <li>household labels and ownership choices (for example You, Partner, or Joint);</li>
+      <li>your reporting currency, check-in schedule, and reminder settings; and</li>
+      <li>projection assumptions and goals.</li>
+    </ul>
+    <p>If you import a spreadsheet (XLSX or CSV), the file is read and processed on your device. Importing a file does not connect MothTrack to your bank or any other institution, and MothTrack does not connect to bank accounts.</p>
+    <p>If MothTrack cannot read a spreadsheet, it can give you a formatting prompt to copy into an AI tool of your choice. Copying this prompt does not send your financial records to an AI provider, and the copied text does not contain them. If you then choose to upload your spreadsheet to that provider, you are sharing its contents with that provider under its own terms and privacy policy. This is optional: you can simplify the file yourself or add your accounts manually.</p>
+
+    <h3>2.2 Purchases</h3>
+    <p>MothTrack is free to download. Continued access after setup and the guided tour requires MothTrack Pro, offered as a monthly or annual auto-renewing subscription or a one-time Lifetime purchase. All payments are processed by Apple through the App Store. We do not receive or store your payment card details.</p>
+    <p>We use <strong>RevenueCat</strong> to check purchases and manage membership status. RevenueCat processes a randomly generated, anonymous app user ID and your purchase history (transaction receipts, product identifiers, and subscription status) on our behalf, together with the technical information needed to do so. We do not connect this identifier to your name or email address, although it does distinguish one installation from another, and it is not used for advertising. <strong>We do not send RevenueCat your account names, balances, date of birth, notes, or any other financial record.</strong> RevenueCat also gives us aggregated subscription reporting. RevenueCat processes this data as our processor under its data processing terms; see <a class="inline" href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a> for details.</p>
+
+    <h3>2.3 Device features</h3>
+    <ul>
+      <li><strong>Face ID, Touch ID, and passcode.</strong> If you turn on the app lock, authentication is carried out by Apple's system on your device. We never receive your face or fingerprint data or your device passcode.</li>
+      <li><strong>Reminders.</strong> Check-in reminders are local notifications scheduled on your device, at a time you choose. They are not sent from a server operated by us.</li>
+      <li><strong>Widgets.</strong> Home Screen widgets read a limited summary (totals and dates) that the app shares with its own widget on the same device. This is not a cloud upload.</li>
+      <li><strong>Institution logos.</strong> Logos are bundled inside the app. MothTrack does not look them up online or send your account names to a logo service. A logo identifies an institution; it does not mean that institution is affiliated with or endorses MothTrack.</li>
+    </ul>
+
+    <h3>2.4 Backups and exports</h3>
+    <p>MothTrack does not send your records to us, and we do not run a backup service. Your records are included in your iPhone's own backup. If iCloud Backup is switched on, Apple stores a copy in your iCloud account; if you back up to a computer, a copy is kept on that computer. Those backups are made by your device under your Apple account and are governed by Apple's terms and privacy policy. We never receive them. You can also export a password-protected, encrypted backup file whenever you choose, including after a membership has ended, and restore from it later.</p>
+    <ul>
+      <li>You decide where an exported file is saved or shared. If you save it to iCloud Drive or another provider, that provider's own terms and privacy practices apply to it.</li>
+      <li><strong>We cannot recover your records for you. If you lose, erase, or replace your device, they can be restored only from your iPhone's own backup or from a backup file you exported.</strong> We also cannot recover a backup if you forget its password.</li>
+    </ul>
+
+    <h3>2.5 Advertising and analytics</h3>
+    <p>MothTrack has no ads or advertising tracking. It contains no advertising SDK, and it does not include a general-purpose behavioural analytics SDK. The only third-party service in the app is RevenueCat, used for purchases as described in Section 2.2.</p>
+
+    <h3>2.6 Removing your data</h3>
+    <p>Because we do not hold your records, you control them directly. You can erase everything from inside the app (Settings &gt; Delete all data), and deleting the app also removes the records it stored on that device. Please note that this is separate from four other things:</p>
+    <ul>
+      <li>deleting the app does <strong>not</strong> cancel a subscription; subscriptions are managed in your Apple account settings;</li>
+      <li>it does not delete backup files you have already exported, which remain wherever you saved them;</li>
+      <li>it does not remove copies already contained in a backup of your device, for example in iCloud, which are replaced or removed according to your backup settings; and</li>
+      <li>it does not erase purchase records held by Apple or RevenueCat, which they retain in accordance with their own policies and legal obligations.</li>
+    </ul>
+
+    <h3>2.7 Support</h3>
+    <p>If you email us about MothTrack, we receive your email address and whatever you choose to include, and we use it to respond to you and keep a record of the request. We keep support emails for up to 24 months after the conversation ends, and then delete them. This is separate from the records stored in the app, which we cannot see. Please do not send us backup files or backup passwords. You can reach us at <a class="inline" href="mailto:help@moth.solutions">help@moth.solutions</a> or through the contact form at <a class="inline" href="https://moth.solutions/#contact">moth.solutions/#contact</a>.</p>
+
+    <h3>2.8 Why we process this, and for how long</h3>
+    <ul>
+      <li><strong>Managing your membership</strong> (checking purchases, granting and restoring access): necessary to perform our contract with you.</li>
+      <li><strong>Subscription reporting</strong> (aggregated figures on purchases and renewals): our legitimate interest in understanding and running the product.</li>
+      <li><strong>Support</strong>: our legitimate interest in answering you and keeping a record of what was agreed.</li>
+      <li><strong>Accounting and tax records</strong>: legal obligation.</li>
+    </ul>
+    <p>Purchase records processed for us by RevenueCat are kept for as long as they are needed to maintain and restore your access, to deal with refunds and disputes, and to meet our legal record-keeping obligations. Apple keeps its own transaction records under its own policies.</p>
+
+    <h2>3. Third parties we work with</h2>
+    <p>We disclose data only as needed to operate MothTrack: to service providers processing it on our behalf, to independent services described in this policy, and to platform partners that may act as independent controllers under their own privacy policies:</p>
+    <ul>
+      <li><strong>Apple App Store</strong>: app distribution and payment processing.</li>
+      <li><strong>RevenueCat</strong>: in-app purchase and subscription management; processes a random app user ID, purchase and entitlement history, and the technical information needed to operate the purchase service. Section 2.2 explains what it receives.</li>
+    </ul>
+    <p>We may replace a provider from time to time. Where a provider acts on our behalf, we require appropriate contractual protections; where a partner acts as an independent controller, its own privacy policy applies. We will update this policy where a change is material.</p>
+    <p>We may also create and use <strong>aggregated or anonymised data</strong> (data that can no longer identify you) for any lawful purpose, including improving our products, analytics, and business reporting. Such data is not personal data under UK GDPR.</p>
+    <p>We may also disclose data if required by law, or in connection with a merger, acquisition, or sale of assets (in which case this policy will continue to apply to your data, and we will notify you of any change of controller).</p>
+
+    <h2>4. International transfers</h2>
+    <p>Some of our service providers are located outside the UK (for example, in the United States). Where personal data is transferred internationally, we rely on safeguards recognised under UK GDPR, such as the UK International Data Transfer Agreement / Addendum or an adequacy decision.</p>
+
+    <h2>5. Legal bases (UK GDPR)</h2>
+    <p>Section 2.8 sets out why we process each kind of data and for how long. In summary, our bases are <strong>performance of a contract</strong> (managing your membership), <strong>legitimate interests</strong> (subscription reporting and support), and <strong>legal obligation</strong> (accounting and tax records).</p>
+
+    <h2>6. Security</h2>
+    <p>We use appropriate technical and organisational measures to protect your data, including encryption in transit and access controls. No system is perfectly secure, but we take reasonable steps to protect your information and will notify you and the ICO of any breach where required by law.</p>
+
+    <h2>7. Your rights</h2>
+    <p>Under UK GDPR you have the right to: access your personal data; correct it; delete it; restrict or object to processing; data portability; and withdraw consent where we rely on it. To exercise any right concerning data controlled by AEA Solutions, contact us at the details below, and we will respond within one month. We do not hold MothTrack's financial records, so there is nothing from them for us to access, correct, or delete; you control them directly in the app. MothTrack has no user accounts, and we generally cannot associate RevenueCat data with your real-world identity.</p>
+    <p>You also have the right to complain to the Information Commissioner's Office (ICO): <a class="inline" href="https://ico.org.uk">ico.org.uk</a>.</p>
+
+    <h2>8. Children</h2>
+    <p>MothTrack is not directed at children under 13, and we do not knowingly collect personal data from children.</p>
+
+    <h2>9. Changes to this policy</h2>
+    <p>We may update this policy from time to time, for example when we add features to MothTrack. We will update the "Last updated" date above and, for material changes, provide a more prominent notice (for example, in the app).</p>
+
+    <h2>10. Contact us</h2>
+    <p><strong>AEA Solutions Ltd</strong><br />
+    7 Woodvale Grove, Bolton, England, BL3 3HQ<br />
+    Email: <a class="inline" href="mailto:aeasolutionsltd@gmail.com">aeasolutionsltd@gmail.com</a></p>
+    <p>You can also reach us through our <a class="inline" href="/#contact">Contact us</a> page.</p>
+  </div></main>
+
+  <footer><div class="wrap">
+    <p>© 2026 AEA Solutions Ltd.</p>
+    <div class="links"><a href="/mothtrack/terms/">MothTrack Terms &amp; Conditions</a><a href="/mothtrack/">MothTrack</a><a href="/privacy.html">All apps</a></div>
+  </div></footer>
 </body>
 </html>
