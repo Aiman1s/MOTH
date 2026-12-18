@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png" />
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
-  <meta name="description" content="MOTH is a UK software studio. We build our own products: Crowdy, Bluntly, MothTrack, ilmi and Vineroot." />
+  <meta name="description" content="MOTH is a UK software studio. We build our own products: Crowdy, Bluntly, MothTrack, ilmi, Vineroot and vuelta." />
   <link rel="canonical" href="https://moth.solutions/" />
   <meta property="og:title" content="MOTH · Software studio" />
   <meta property="og:description" content="Software we're proud to stand behind. A UK software studio behind Crowdy and Bluntly." />
@@ -275,7 +275,16 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px;ma
 #vineroot .tile .g{background:rgba(196,226,122,.16);color:var(--vr);}
 #vineroot .tile .g.au{background:rgba(214,165,49,.18);color:var(--vr-gold);}
 .vr-indep{margin-top:18px;font-size:12px;color:var(--muted);max-width:56ch;}
-@media(max-width:680px),(min-width:901px) and (max-width:1180px){#mothtrack .tile,#ilmi .tile,#vineroot .tile{display:none;}}
+#vuelta{--vu:#FF5A47;}
+#vuelta .mt-title img{box-shadow:0 14px 40px -14px rgba(255,90,71,.35);}
+#vuelta .mt-title .logo{font-style:italic;font-weight:800;letter-spacing:-.05em;}
+#vuelta .mt-title .logo i{color:var(--vu);font-style:normal;}
+#vuelta .badge-appstore:hover{border-color:var(--vu);background:rgba(255,90,71,.08);}
+#vuelta .phone{cursor:default;}
+#vuelta .phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+#vuelta .stage::before{content:"";position:absolute;width:min(420px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(244,240,232,.16),rgba(196,34,27,.14) 50%,transparent 70%);filter:blur(30px);}
+#vuelta .tile .g{background:rgba(255,90,71,.16);color:var(--vu);}
+@media(max-width:680px),(min-width:901px) and (max-width:1180px){#mothtrack .tile,#ilmi .tile,#vineroot .tile,#vuelta .tile{display:none;}}
 
 /* STUDIO */
 #studio .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;}
@@ -367,7 +376,7 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
     </svg>MOTH
   </a>
   <div class="nav-links">
-    <a href="/crowdy/">Crowdy</a><a href="/bluntly/">Bluntly</a><a href="/mothtrack/">MothTrack</a><a href="/ilmi/">ilmi</a><a href="/vineroot/">Vineroot</a><a href="#studio">Studio</a><a href="#faq">FAQ</a>
+    <a href="/crowdy/">Crowdy</a><a href="/bluntly/">Bluntly</a><a href="/mothtrack/">MothTrack</a><a href="/ilmi/">ilmi</a><a href="/vineroot/">Vineroot</a><a href="/vuelta/">vuelta</a><a href="#studio">Studio</a><a href="#faq">FAQ</a>
     <a href="#contact" class="nav-cta" data-magnet>Get in touch</a>
   </div>
 </nav></header>
@@ -396,7 +405,7 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <ul><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>VINEROOT</li><li>OUR OWN PRODUCTS</li><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>VINEROOT</li><li>OUR OWN PRODUCTS</li></ul>
+    <ul><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>VINEROOT</li><li>VUELTA</li><li>OUR OWN PRODUCTS</li><li>AEA SOLUTIONS LTD</li><li>MADE IN THE UK</li><li>CROWDY</li><li>BLUNTLY</li><li>MOTHTRACK</li><li>ILMI</li><li>VINEROOT</li><li>VUELTA</li><li>OUR OWN PRODUCTS</li></ul>
   </div>
 
   <!-- CROWDY -->
@@ -619,6 +628,38 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
     </div>
   </section>
 
+  <!-- VUELTA -->
+  <section class="block" id="vuelta">
+    <div class="wrap">
+      <div class="mt-title">
+        <img src="vuelta/icon.png" alt="" width="256" height="256" />
+        <span class="logo">vuelta<i>.</i></span>
+        <span class="prod-tag">Coming to the App Store</span>
+      </div>
+      <div class="mt-grid">
+        <div class="mt-copy">
+          <span class="eyebrow" style="color:var(--vu);">iPhone &middot; A diary for albums</span>
+          <h3 class="prod-h">Every album you hear,<br/><span style="color:var(--vu);">remembered</span>.</h3>
+          <div class="prod-tagline" style="color:var(--vu);">Log &middot; Rate &middot; Rotate &middot; Share.</div>
+          <p class="prod-desc">Log what you play in a few seconds, rate it in half stars and build a Collection that's yours. Get a new album and artist to try every day, keep a Rotation of five for the week, and see what your friends have on theirs. No ads, no analytics.</p>
+          <div class="store-row">
+            <a class="badge-appstore" href="/vuelta/"><span><small>Read more</small>About vuelta</span></a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="phone" data-tilt>
+            <div class="screen"><img src="vuelta/screen-welcome.webp" alt="vuelta's welcome screen: Every album you hear, remembered" width="603" height="1307" loading="lazy" /><span class="sheen"></span></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" width="700" height="1431" />
+          </div>
+          <div class="tile" data-par="0.5" style="top:8%;right:calc(50% + 136px);"><span class="g">&frac12;</span><span class="tx">Half-star ratings<small>Reviews and moods</small></span></div>
+          <div class="tile" data-par="1.1" style="top:24%;left:calc(50% + 136px);"><span class="g">1</span><span class="tx">Today's pick<small>An album a day</small></span></div>
+          <div class="tile" data-par="0.7" style="top:50%;left:calc(50% + 136px);"><span class="g">5</span><span class="tx">Rotation<small>Five for the week</small></span></div>
+          <div class="tile" data-par="0.35" style="top:44%;right:calc(50% + 136px);"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg></span><span class="tx">Friends<small>See their Rotation</small></span></div>
+          <div class="tile" data-par="0.85" style="bottom:9%;left:calc(50% + 136px);"><span class="g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="tx">Your listening<small>Spotify and Apple Music</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- STUDIO -->
   <section class="block" id="studio">
     <div class="wrap">
@@ -660,6 +701,9 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
         <div class="faq-cat">Vineroot</div>
         <details class="qa"><summary>What is Vineroot?<span class="pl"></span></summary><div class="a">A free, private tracker for Amazon Vine reviewers, for iPhone, iPad and Mac. It tracks the items you've ordered, the reviews you still need to write and your progress towards Gold. Vineroot is independent and is not affiliated with, endorsed by or sponsored by Amazon.</div></details>
         <details class="qa"><summary>Does Vineroot need my Amazon login?<span class="pl"></span></summary><div class="a">No. It never asks for your Amazon login, never signs in to Amazon, and we never receive anything you put in the app. Your data stays on your devices and in your own iCloud.</div></details>
+        <div class="faq-cat">vuelta</div>
+        <details class="qa"><summary>What is vuelta?<span class="pl"></span></summary><div class="a">A diary for albums, for iPhone. Log what you play, rate it in half stars, keep a Rotation of five for the week, and get a new album and artist to try every day.</div></details>
+        <details class="qa"><summary>Who can see what I log in vuelta?<span class="pl"></span></summary><div class="a">Only you and the friends you accept. Usernames can't be searched, so a friend has to type yours exactly. There are no ads and no analytics.</div></details>
         <div class="faq-cat">MOTH</div>
         <details class="qa"><summary>Does MOTH take client or agency work?<span class="pl"></span></summary><div class="a">No. MOTH is the trading name of AEA Solutions Ltd, and we build our own products, nothing else.</div></details>
         <details class="qa"><summary>What do you do with my data?<span class="pl"></span></summary><div class="a">We only handle what a product needs to work. Exactly what each one collects is in our <a href="https://moth.solutions/privacy.html" style="color:var(--accent-2);text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a>.</div></details>
@@ -671,12 +715,12 @@ footer a:hover,footer .foot-legal a:hover{color:var(--accent-2);}
   <!-- CONTACT -->
   <section class="block" id="contact">
     <div class="wrap">
-      <div class="b-head"><h2>Reach out.</h2><p style="margin:12px auto 0;">Any questions about our company, Crowdy, Bluntly, MothTrack, ilmi or Vineroot? Tell us what's up and we'll get back fast.</p></div>
+      <div class="b-head"><h2>Reach out.</h2><p style="margin:12px auto 0;">Any questions about our company, Crowdy, Bluntly, MothTrack, ilmi, Vineroot or vuelta? Tell us what's up and we'll get back fast.</p></div>
       <form class="contact-form" id="contactForm">
         <div class="cf-grid">
           <div class="cf-field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
           <div class="cf-field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
-          <div class="cf-field full"><label for="cf-product">Which product?</label><select id="cf-product" name="product"><option>Crowdy</option><option>Bluntly (Chrome extension)</option><option>MothTrack</option><option>ilmi</option><option>Vineroot</option><option>General question</option></select></div>
+          <div class="cf-field full"><label for="cf-product">Which product?</label><select id="cf-product" name="product"><option>Crowdy</option><option>Bluntly (Chrome extension)</option><option>MothTrack</option><option>ilmi</option><option>Vineroot</option><option>vuelta</option><option>General question</option></select></div>
           <div class="cf-field full"><label for="cf-message">How can we help?</label><textarea id="cf-message" name="message" placeholder="Describe the issue or question…" required></textarea></div>
           <div class="cf-submit"><button type="submit" class="btn solid" data-magnet>Send message</button><span class="cf-note" id="cfNote">Opens your email app, pre-filled. Prefer direct? <a href="mailto:help@moth.solutions">help@moth.solutions</a></span></div>
         </div>
