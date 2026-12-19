@@ -87,9 +87,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero h1 .g{color:#46C47D}
 .hero .line{max-width:34em;font-size:clamp(18px,1.5vw,22px);text-wrap:balance;animation:up .7s var(--ease) .5s backwards}
 .hero-apps{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px;animation:up .7s var(--ease) .62s backwards}
-.hero-apps a{display:block;border-radius:15px;transition:transform .25s var(--ease)}
-.hero-apps a:hover{transform:translateY(-4px)}
-.hero-apps img{display:block;width:64px;height:64px;border-radius:15px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 30px -12px rgba(0,0,0,.8)}
+.hero-apps a{display:block;border-radius:15px;transition:transform .35s var(--ease)}
+.hero-apps a:hover,.hero-apps a:focus-visible{transform:translateY(-6px)}
+.hero-apps a:focus-visible{outline:none}
+.hero-apps img{display:block;width:64px;height:64px;border-radius:15px;box-shadow:0 0 0 0 var(--bg),0 0 0 1px rgba(255,255,255,.08),0 12px 30px -12px rgba(0,0,0,.8);transition:box-shadow .35s var(--ease)}
+.hero-apps a:hover img,.hero-apps a:focus-visible img{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c),0 12px 30px -12px rgba(0,0,0,.8)}
 @keyframes up{from{transform:translateY(30px)}to{transform:none}}
 
 /* ---------- showcase ---------- */
@@ -208,6 +210,7 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   body,.top,.mark circle,.line,.btn,.frame,.screen,.browser-area,.island,.shadow{transition:none}
   .aurora,.orb,.hero h1 .l,.hero .line,.hero-apps{animation:none}
+  .hero-apps a,.hero-apps img{transition:none}.hero-apps a:hover,.hero-apps a:focus-visible{transform:none}
 }
 </style>
 </head>
@@ -253,12 +256,12 @@ footer a:hover{color:var(--ink)}
       <h1><span class="l">Software we're proud</span> <span class="l">to <span class="g">stand behind</span>.</span></h1>
       <p class="line">A small UK studio. We build what we wish existed, then ship it to the world.</p>
       <nav class="hero-apps" aria-label="Our apps">
-        <a href="#crowdy"><img src="/crowdy/icon.png" alt="Crowdy" /></a>
-        <a href="#mothtrack"><img src="/mothtrack/icon.png" alt="MothTrack" /></a>
-        <a href="#ilmi"><img src="/ilmi/icon.webp" alt="ilmi" /></a>
-        <a href="#vineroot"><img src="/vineroot/icon.png" alt="Vineroot" /></a>
-        <a href="#vuelta"><img src="/vuelta/icon.png" alt="vuelta" /></a>
-        <a href="#bluntly"><img src="/bluntly/icon.png" alt="Bluntly" /></a>
+        <a href="#crowdy" style="--c:#FF4FA3"><img src="/crowdy/icon.png" alt="Crowdy" /></a>
+        <a href="#mothtrack" style="--c:#45C8F5"><img src="/mothtrack/icon.png" alt="MothTrack" /></a>
+        <a href="#ilmi" style="--c:#F0A63A"><img src="/ilmi/icon.webp" alt="ilmi" /></a>
+        <a href="#vineroot" style="--c:#C4E27A"><img src="/vineroot/icon.png" alt="Vineroot" /></a>
+        <a href="#vuelta" style="--c:#FF5A47"><img src="/vuelta/icon.png" alt="vuelta" /></a>
+        <a href="#bluntly" style="--c:#A7E635"><img src="/bluntly/icon.png" alt="Bluntly" /></a>
       </nav>
     </div>
   </section>
