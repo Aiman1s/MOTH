@@ -158,6 +158,8 @@ h2{font-weight:700;letter-spacing:-.035em;}
 .link{color:var(--lime);}
 .support a.mail{color:var(--lime);font-weight:700;}
 footer a:hover{color:var(--lime);}
+  /* Phones: the top bar scrolls away with the page. Safari (iOS 26) paints a flat strip behind the clock in the colour of any bar pinned to the top; with nothing pinned it blurs the page there instead. */
+  @media(max-width:860px){header{position:relative;}}
 </style>
 </head>
 <body>

@@ -215,6 +215,8 @@ footer a:hover{color:var(--ink)}
   .aurora,.orb,.hero h1 .l,.hero .line,.hero-apps{animation:none}
   .hero-apps a,.hero-apps img{transition:none}.hero-apps a:hover,.hero-apps a:focus-visible{transform:none}
 }
+/* Phones: the top bar scrolls away with the page. Safari (iOS 26) paints a flat strip behind the clock in the colour of any bar pinned to the top; with nothing pinned it blurs the page there instead. */
+@media (max-width:899px){.top{position:absolute}}
 </style>
 </head>
 <body>

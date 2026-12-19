@@ -153,6 +153,8 @@
   }
   @media(max-width:520px){.wrap{padding:0 16px;}.hero{padding-bottom:48px;}.sw{padding:7px 14px 7px 7px;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
+  /* Phones: the top bar scrolls away with the page. Safari (iOS 26) paints a flat strip behind the clock in the colour of any bar pinned to the top; with nothing pinned it blurs the page there instead. */
+  @media(max-width:860px){header{position:relative;}}
 </style>
 </head>
 <body>

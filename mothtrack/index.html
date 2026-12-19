@@ -162,6 +162,8 @@ summary::after{font-family:var(--body);font-weight:700;color:var(--blue);}
 footer{border-top:1px solid var(--line);}
 footer .wrap{font-family:var(--body);font-size:13px;color:var(--muted);}
 footer a:hover{color:var(--blue);}
+  /* Phones: the top bar scrolls away with the page. Safari (iOS 26) paints a flat strip behind the clock in the colour of any bar pinned to the top; with nothing pinned it blurs the page there instead. */
+  @media(max-width:860px){header{position:relative;}}
 </style>
 </head>
 <body>

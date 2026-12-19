@@ -198,6 +198,8 @@ footer{border-top:2px solid var(--line);}
 footer .wrap{font-family:var(--body);font-size:13px;}
 footer a:hover{color:var(--gold);}
 @media(max-width:860px){.stage::after{width:60px;height:60px;}}
+  /* Phones: the top bar scrolls away with the page. Safari (iOS 26) paints a flat strip behind the clock in the colour of any bar pinned to the top; with nothing pinned it blurs the page there instead. */
+  @media(max-width:860px){header{position:relative;}}
 </style>
 </head>
 <body>
