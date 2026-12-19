@@ -40,10 +40,11 @@
   .hero{padding-top:72px;padding-bottom:var(--section-y);}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s7);align-items:center;}
   .id{display:flex;align-items:center;gap:14px;margin-bottom:var(--s6);}
-  .id img{width:64px;height:64px;border-radius:22%;}
+  .id img{width:64px;height:64px;border-radius:22%;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 22%,transparent);}
   .word{font-size:34px;font-weight:800;font-style:italic;letter-spacing:-.04em;}
   .word i{color:var(--red);font-style:normal;}
   h1{font-size:clamp(44px,7vw,80px);line-height:.98;}
+  h1 em,.priv h2 em{font-style:italic;color:var(--red);}
   .lede{color:var(--muted);font-size:clamp(17px,1.9vw,19px);max-width:46ch;margin-top:var(--s5);}
   .lede b{color:var(--ink);font-weight:600;}
   .status{margin-top:var(--s6);display:flex;align-items:stretch;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);max-width:460px;}
@@ -150,7 +151,7 @@
           <img src="/vuelta/icon.png" alt="" width="256" height="256" />
           <span class="word">vuelta<i>.</i></span>
         </div>
-        <h1>For those who know there&rsquo;s more to music.</h1>
+        <h1>For those who know there&rsquo;s <em>more to music.</em></h1>
         <p class="lede">vuelta learns from every record you rate and log. <span>The charts get no say.</span></p>
         <div class="status">
           <div><small>Status</small><strong>Coming to the App Store</strong></div>
@@ -165,19 +166,19 @@
 
   <section><div class="wrap ch">
     <div class="ch-text">
-      <h2>Music discovery, <em>reinvented.</em></h2>
+      <h2>Every record leads <em>to another.</em></h2>
       <p>vuelta follows the links from records you love to ones you&rsquo;ve never heard.</p>
     </div>
-    <div class="dna" role="img" aria-label="An example link: Thriller by Michael Jackson, 1982, leads to Give Me the Night by George Benson, 1980. Same producer, Quincy Jones.">
-      <div class="rec"><span class="disc"></span><div><b>Thriller</b><small>Michael Jackson, 1982</small></div></div>
-      <div class="via"><span>Same producer</span><strong>Quincy Jones</strong></div>
-      <div class="rec"><span class="disc"></span><div><b>Give Me the Night</b><small>George Benson, 1980</small></div></div>
+    <div class="dna" role="img" aria-label="An example link: OK Computer by Radiohead, 1997, leads to Chaos and Creation in the Backyard by Paul McCartney, 2005. Same producer, Nigel Godrich.">
+      <div class="rec"><span class="disc"></span><div><b>OK Computer</b><small>Radiohead, 1997</small></div></div>
+      <div class="via"><span>Same producer</span><strong>Nigel Godrich</strong></div>
+      <div class="rec"><span class="disc"></span><div><b>Chaos and Creation in the Backyard</b><small>Paul McCartney, 2005</small></div></div>
     </div>
   </div></section>
 
   <section><div class="wrap ch flip">
     <div class="ch-text">
-      <h2>Know the story behind the record.</h2>
+      <h2>Know the story <em>behind the record.</em></h2>
       <p>Every album page tells you how the record was made.</p>
     </div>
     <div class="stage">
@@ -187,7 +188,7 @@
 
   <section><div class="wrap ch">
     <div class="ch-text">
-      <h2>Every record you own, and the ones you want.</h2>
+      <h2>See your collection&rsquo;s worth, and your <em>wantlist</em> for the record store.</h2>
       <p>Your vinyl, CDs and cassettes, a Wantlist, and what it&rsquo;s all going for on Discogs.</p>
     </div>
     <div class="pair">
@@ -198,17 +199,17 @@
 
   <section><div class="wrap ch flip">
     <div class="ch-text">
-      <h2>Music for the moment you&rsquo;re in.</h2>
+      <h2>Music for the <em>moment you&rsquo;re in.</em></h2>
       <p>Sort your records by how they make you feel, then flick through them like a crate.</p>
     </div>
     <div class="stage">
-      <div class="phone"><div class="screen"><img src="/vuelta/screen-moods.jpg" alt="vuelta's Collection sorted into mood crates: Chill, Late night, Focus, Energy, Sunday morning and Melancholy" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-moods-v2.jpg" alt="vuelta's Collection set to Moods: the Chill crate up front to flick through, with Late night, Focus, Energy, Sunday morning and Melancholy below" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
     </div>
   </div></section>
 
   <section><div class="wrap ch friends">
     <div class="ch-text">
-      <h2>See what your friends have on repeat.</h2>
+      <h2>See what your friends have <em>on repeat.</em></h2>
     </div>
     <dl>
       <div><dt>Rotation</dt><dd>The five albums each friend is living with this week.</dd></div>
@@ -219,7 +220,7 @@
 
   <section><div class="wrap ch flip">
     <div class="ch-text">
-      <h2>2026. Your year, in albums.</h2>
+      <h2><em>2026.</em> Your year, in albums.</h2>
       <p>A diary of every album you log, and a year in review you can save as an image.</p>
     </div>
     <div class="stage">
@@ -230,7 +231,7 @@
   <section><div class="wrap priv">
     <div>
       <span class="label">Privacy</span>
-      <h2>Seen by you, and the friends you choose.</h2>
+      <h2>Seen by you, and <em>the friends you choose.</em></h2>
     </div>
     <ul class="facts">
       <li><b>Sign in with Apple.</b> No password to make. Apple can hide your email address from us if you like.</li>

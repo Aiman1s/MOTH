@@ -42,7 +42,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(
 h1{font-family:var(--mark);font-weight:600;font-size:clamp(56px,10vw,140px);line-height:.92;letter-spacing:-.045em}
 .apps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);max-width:1080px}
 .app{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-decoration:none}
-.app img{width:100%;max-width:120px;aspect-ratio:1;height:auto;border-radius:23%;display:block;box-shadow:0 0 0 0 var(--c);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.app img{width:100%;max-width:120px;aspect-ratio:1;height:auto;border-radius:23%;display:block;box-shadow:0 0 0 0 var(--bg),0 0 0 1px color-mix(in srgb,currentColor 22%,transparent);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .app span{font-family:var(--mark);font-weight:600;font-size:clamp(16px,1.4vw,19px);letter-spacing:-.01em;transition:color .25s}
 .app:hover img,.app:focus-visible img{transform:translateY(-6px);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c)}
 .app:hover span,.app:focus-visible span{color:var(--c)}
