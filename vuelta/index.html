@@ -34,6 +34,21 @@
   .home svg{width:24px;height:24px;}
   .back{font-family:var(--mono);font-size:12px;color:var(--muted);}
   .back:hover{color:var(--red);}
+  .tools{display:flex;align-items:center;gap:22px;}
+  /* Side A (light) / Side B (dark). The visitor turns the record over; the page never follows the system setting. */
+  .side{display:inline-flex;border:1px solid var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;}
+  .side button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;color:var(--ink);transition:background .2s ease,color .2s ease;}
+  .side button+button{border-left:1px solid var(--ink);}
+  .side button b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid currentColor;font-size:9px;letter-spacing:0;}
+  .side button[aria-pressed="true"]{background:var(--ink);color:var(--paper);cursor:default;}
+  .side button[aria-pressed="true"] b{background:var(--red);border-color:var(--red);color:#fff;}
+  .side button:not([aria-pressed="true"]):hover{color:var(--red);}
+  .side button:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  html[data-side="b"]{--paper:#121110;--ink:#EDE7DC;--muted:#9C948A;--red:#FF5A47;--hair:#34302C;--stone:#1E1C19;color-scheme:dark;}
+  html[data-side="b"] .id img{box-shadow:0 0 0 1px rgba(237,231,220,.3);}
+  html[data-side="b"] .phone{filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));}
+  ::view-transition-old(*),::view-transition-new(*){animation:none;mix-blend-mode:normal;backface-visibility:hidden;}
+  ::view-transition-image-pair(*){perspective:1400px;}
   .label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;}
 
   h1,h2,h3{font-weight:700;letter-spacing:-.025em;text-wrap:balance;}
@@ -54,7 +69,7 @@
   .status strong{font-size:16px;}
   .stage{display:grid;place-items:center;}
   .phone{position:relative;width:min(300px,76vw);aspect-ratio:1350/2760;border-radius:16%/7.8%;filter:drop-shadow(0 40px 60px rgba(21,20,18,.22));}
-  .phone .screen{position:absolute;left:5.333%;top:2.5%;width:89.334%;height:95%;border-radius:11.5%/5.3%;overflow:hidden;background:#F4F0E8;}
+  .phone .screen{position:absolute;left:5.333%;top:2.5%;width:89.334%;height:95%;border-radius:11.5%/5.3%;overflow:hidden;background:var(--paper);}
   .phone .screen img{display:block;width:100%;height:100%;object-fit:cover;}
   .phone .bezel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 
@@ -124,7 +139,7 @@
     .ch.flip .ch-text{order:0;}
     .ch-text{text-align:left;}
   }
-  @media(max-width:520px){.wrap{padding:0 16px;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
+  @media(max-width:520px){.wrap{padding:0 16px;}.back{display:none;}.side button{min-height:40px;box-sizing:border-box;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
 </style>
 </head>
@@ -140,7 +155,13 @@
       <circle cx="16" cy="10" r="2.1" fill="var(--red)"/>
     </svg>MOTH
   </a>
-  <a class="back" href="/">&larr; moth.solutions</a>
+  <div class="tools">
+    <div class="side" role="group" aria-label="Light or dark">
+      <button type="button" data-to="a" aria-pressed="true"><b>A</b>Light</button>
+      <button type="button" data-to="b" aria-pressed="false"><b>B</b>Dark</button>
+    </div>
+    <a class="back" href="/">&larr; moth.solutions</a>
+  </div>
 </div></header>
 
 <main>
@@ -148,7 +169,7 @@
     <div class="hero-grid">
       <div>
         <div class="id">
-          <img src="/vuelta/icon.png" alt="" width="256" height="256" />
+          <img src="/vuelta/icon.png" data-dark="/vuelta/icon-dark.png" alt="" width="256" height="256" />
           <span class="word">vuelta<i>.</i></span>
         </div>
         <h1>For those who know there&rsquo;s more to <em>music.</em></h1>
@@ -192,8 +213,8 @@
       <p>Your vinyl, CDs and cassettes, a Wantlist, and what it&rsquo;s all going for on Discogs.</p>
     </div>
     <div class="pair">
-      <div class="phone"><div class="screen"><img src="/vuelta/screen-collection.jpg" alt="vuelta's Physical collection, with what it is worth on Discogs" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
-      <div class="phone"><div class="screen"><img src="/vuelta/screen-wantlist.jpg" alt="vuelta's Wantlist of records to buy" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-collection-v2.jpg" data-dark="/vuelta/screen-collection-dark.jpg" alt="vuelta's Physical collection, with what the records are worth in lowest asks on Discogs" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-wantlist-v2.jpg" data-dark="/vuelta/screen-wantlist-dark.jpg" alt="vuelta's Wantlist of records to buy, with what it would cost to buy them all" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
     </div>
   </div></section>
 
@@ -203,7 +224,7 @@
       <p>Sort your records by how they make you feel, then flick through them like a crate.</p>
     </div>
     <div class="stage">
-      <div class="phone"><div class="screen"><img src="/vuelta/screen-moods-v2.jpg" alt="vuelta's Collection set to Moods: the Chill crate up front to flick through, with Late night, Focus, Energy, Sunday morning and Melancholy below" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-moods-v2.jpg" data-dark="/vuelta/screen-moods-dark.jpg" alt="vuelta's Collection set to Moods: the Chill crate up front to flick through, with Late night, Focus, Energy, Sunday morning and Melancholy below" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
     </div>
   </div></section>
 
@@ -224,7 +245,7 @@
       <p>A diary of every album you log, and a year in review you can save as an image.</p>
     </div>
     <div class="stage">
-      <div class="phone"><div class="screen"><img src="/vuelta/screen-year.jpg" alt="vuelta's Diary showing 2026: albums heard, favourites, records owned, artists and genres" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-year-v2.jpg" data-dark="/vuelta/screen-year-dark.jpg" alt="vuelta's Diary showing 2026: albums heard, favourites, records owned, artists and genres" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
     </div>
   </div></section>
 
@@ -278,5 +299,52 @@
     <a href="/#contact">Contact us</a>
   </nav>
 </div></footer>
+<script>
+/* Side A / Side B: the page and the screens turn over to the app's dark mode.
+   A circle spreads from the switch like a record's edge, and phones on screen flip edge-on to their dark screen. */
+(function(){
+  var root=document.documentElement, meta=document.querySelector('meta[name="theme-color"]');
+  var btns=[].slice.call(document.querySelectorAll('.side button'));
+  var imgs=[].slice.call(document.querySelectorAll('img[data-dark]'));
+  imgs.forEach(function(i){i.setAttribute('data-light',i.getAttribute('src'));});
+  var warmed=false;
+  function warm(){if(warmed)return;warmed=true;imgs.forEach(function(i){new Image().src=i.getAttribute('data-dark');});}
+  function current(){return root.getAttribute('data-side')==='b'?'b':'a';}
+  function apply(side){
+    if(side==='b')root.setAttribute('data-side','b');else root.removeAttribute('data-side');
+    imgs.forEach(function(i){i.src=i.getAttribute(side==='b'?'data-dark':'data-light');});
+    if(meta)meta.setAttribute('content',side==='b'?'#121110':'#F4F0E8');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-to')===side));});
+  }
+  function onScreen(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
+  function turn(side,from){
+    if(side===current())return;
+    warm();
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply(side);return;}
+    var r=from.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    var phones=[].slice.call(document.querySelectorAll('.phone')).filter(function(p){return onScreen(p)&&p.querySelector('img[data-dark]');});
+    phones.forEach(function(p,n){p.style.viewTransitionName='vphone'+n;});
+    var t=document.startViewTransition(function(){
+      apply(side);
+      return Promise.all(phones.map(function(p){var i=p.querySelector('img[data-dark]');return i.decode?i.decode().catch(function(){}):null;}));
+    });
+    t.ready.then(function(){
+      root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:750,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});
+      phones.forEach(function(p,n){
+        var name='vphone'+n,d=160+n*110;
+        root.animate({transform:['rotateY(0deg)','rotateY(90deg)']},{duration:240,delay:d,easing:'cubic-bezier(.55,0,1,.45)',fill:'both',pseudoElement:'::view-transition-old('+name+')'});
+        root.animate({transform:['rotateY(-90deg)','rotateY(0deg)']},{duration:340,delay:d+240,easing:'cubic-bezier(0,.55,.45,1)',fill:'both',pseudoElement:'::view-transition-new('+name+')'});
+      });
+    });
+    t.finished.finally(function(){phones.forEach(function(p){p.style.viewTransitionName='';});});
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){turn(b.getAttribute('data-to'),b);});
+    b.addEventListener('pointerenter',warm);b.addEventListener('focus',warm);
+  });
+})();
+</script>
 </body>
 </html>
