@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#A7E635" />
 <meta name="color-scheme" content="dark" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -133,17 +133,42 @@
   .verdict li::before{position:absolute;left:0;font-family:var(--mono);font-weight:700;}
   .verdict .add li::before{content:"+";color:var(--mt);}
   .verdict .cut li::before{content:"\00d7";color:#e0865b;}
+/* ===== Bluntly theme: lime and near-black, as in its own store images. A lime hero with the
+   black score panel, then black sections with lime bar labels. ===== */
+:root{--bg:#0B0C0A;--text:#F1F4EC;--muted:#A3AA9B;--muted-2:#858C7E;--mt:#A7E635;--mt-2:#C9F27A;--lime:#A7E635;--line:rgba(167,230,53,.18);--amber:#F2B33D;}
+body::before{display:none;}
+header{background:rgba(11,12,10,.9);border-bottom:1px solid rgba(255,255,255,.06);}
+.hero{color:#0B0C0A;padding-bottom:88px;}
+.hero{background:var(--lime);box-shadow:0 0 0 100vmax var(--lime);clip-path:inset(0 -100vmax);}
+.hero h1{color:#0B0C0A;font-weight:700;letter-spacing:-.045em;}
+.hero .lede{color:#2C3714;}
+.id .dot{background:#0B0C0A;box-shadow:none;}
+.id .name{color:#0B0C0A;}
+.soon{color:#0B0C0A;border-color:rgba(11,12,10,.45);}
+.store{background:#0B0C0A;color:var(--lime);border-color:#0B0C0A;}
+.store small{color:#C2CCB0;}
+.store:hover{background:#20241B;border-color:#20241B;}
+.stage::before{display:none;}
+.cap{color:#3B4721;}
+.verdict{color:var(--text);background:#101211;border:0;box-shadow:0 40px 80px -34px rgba(11,12,10,.6);}
+.mono{display:inline-flex;align-items:center;gap:10px;color:var(--lime);}
+.mono::before{content:"";width:3px;height:13px;background:var(--lime);}
+h2{font-weight:700;letter-spacing:-.035em;}
+.steps li::before{color:var(--lime);}
+.link{color:var(--lime);}
+.support a.mail{color:var(--lime);font-weight:700;}
+footer a:hover{color:var(--lime);}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="home" href="/" aria-label="MOTH home">
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M16 11.5C16 11.5 12.5 6 7.5 6.5C3.5 7 3 12.5 5 16C6.8 19 12 18.5 16 15.5" stroke="#eef2ee" stroke-width="1.6" fill="rgba(238,242,238,.06)"/>
-      <path d="M16 11.5C16 11.5 19.5 6 24.5 6.5C28.5 7 29 12.5 27 16C25.2 19 20 18.5 16 15.5" stroke="#eef2ee" stroke-width="1.6" fill="rgba(238,242,238,.06)"/>
-      <path d="M16 15.5C13 16.5 11 19 12 22.5C12.6 24.6 14.5 25.5 16 24" stroke="#eef2ee" stroke-width="1.5" fill="rgba(238,242,238,.05)"/>
-      <path d="M16 15.5C19 16.5 21 19 20 22.5C19.4 24.6 17.5 25.5 16 24" stroke="#eef2ee" stroke-width="1.5" fill="rgba(238,242,238,.05)"/>
-      <line x1="16" y1="10.5" x2="16" y2="24" stroke="#eef2ee" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M16 11.5C16 11.5 12.5 6 7.5 6.5C3.5 7 3 12.5 5 16C6.8 19 12 18.5 16 15.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity=".06"/>
+      <path d="M16 11.5C16 11.5 19.5 6 24.5 6.5C28.5 7 29 12.5 27 16C25.2 19 20 18.5 16 15.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity=".06"/>
+      <path d="M16 15.5C13 16.5 11 19 12 22.5C12.6 24.6 14.5 25.5 16 24" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".05"/>
+      <path d="M16 15.5C19 16.5 21 19 20 22.5C19.4 24.6 17.5 25.5 16 24" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".05"/>
+      <line x1="16" y1="10.5" x2="16" y2="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       <circle cx="16" cy="10" r="2.1" fill="#2ea863"/>
     </svg>MOTH
   </a>
@@ -235,7 +260,7 @@
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; 2026 AEA Solutions Ltd &middot; Registered in England</span>
+  <span>&copy; 2026 AEA Solutions Ltd. Registered in England and Wales, company number 17286465. Registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ.</span>
   <nav aria-label="Legal"><a href="/bluntly/privacy/">Privacy Policy</a><a href="/bluntly/terms/">Terms</a><a href="#support">Support</a></nav>
 </div></footer>
 </body>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>vuelta · A diary for albums, for iPhone</title>
-<meta name="description" content="vuelta is a diary for albums. Log what you play, rate it, build a Collection that's yours, and see what your friends have on Rotation. For iPhone." />
+<title>vuelta · For those who know there's more to music</title>
+<meta name="description" content="vuelta learns from every record you rate and log, and follows the links from albums you love to ones you've never heard. For iPhone." />
 <link rel="canonical" href="https://moth.solutions/vuelta/" />
-<meta property="og:title" content="vuelta · Every album you hear, remembered." />
-<meta property="og:description" content="A diary for albums, for iPhone. Log, rate, and share your Rotation with friends." />
+<meta property="og:title" content="vuelta · For those who know there's more to music." />
+<meta property="og:description" content="Music discovery for people who love albums. The charts get no say. For iPhone." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://moth.solutions/vuelta/" />
 <meta property="og:site_name" content="MOTH" />
@@ -60,19 +60,41 @@
   .phone .bezel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 
   section{padding:var(--section-y) 0;border-top:1px solid var(--ink);}
+  h1{font-weight:800;letter-spacing:-.045em;}
+  .hero .lede{color:var(--ink);font-size:clamp(19px,2.1vw,23px);max-width:28ch;line-height:1.4;}
+  .hero .lede span{color:var(--muted);}
+
+  /* chapters: one idea each, a screen beside a headline */
+  .ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:center;}
+  .ch.flip .ch-text{order:2;}
+  .ch h2{font-size:clamp(38px,5.4vw,68px);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:13ch;margin-top:0;}
+  .ch p{color:var(--muted);font-size:clamp(17px,1.8vw,20px);max-width:32ch;margin-top:var(--s5);line-height:1.45;}
+  .ch h2 em{font-style:italic;color:var(--red);}
+  .pair{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2vw,24px);}
+  .pair .phone{flex:none;width:min(228px,38vw);}
+  .pair .phone + .phone{margin-top:72px;}
+
+  /* "Same DNA": two records joined by the person they share */
+  .dna{width:min(420px,100%);margin:0 auto;border:1px solid var(--ink);background:var(--stone);padding:28px;}
+  .dna .rec{display:flex;align-items:center;gap:18px;}
+  .dna .disc{flex:none;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,var(--lab) 0 17%,var(--paper) 17% 19%,transparent 19%),repeating-radial-gradient(circle,#1b1a18 0 2px,#2a2825 2px 3px);box-shadow:0 0 0 1px var(--hair),0 10px 24px -12px rgba(21,20,18,.6);}
+  .dna .rec:first-child .disc{--lab:var(--red);}
+  .dna .rec:last-child .disc{--lab:#E2B33C;}
+  .dna b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.1;}
+  .dna small{display:block;color:var(--muted);font-size:14px;margin-top:4px;}
+  .dna .via{position:relative;margin:14px 0 14px 41px;padding:18px 0 18px 30px;border-left:2px solid var(--red);}
+  .dna .via span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;}
+  .dna .via strong{display:block;font-size:17px;margin-top:2px;}
+
+  /* friends: no screen, three plain lines */
+  .friends dl{border-top:1px solid var(--ink);}
+  .friends dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s4);padding:18px 0;border-bottom:1px solid var(--hair);}
+  .friends dt{font-weight:700;font-size:18px;letter-spacing:-.01em;}
+  .friends dd{color:var(--muted);font-size:16px;}
   h2{font-size:clamp(32px,4.4vw,52px);line-height:1.04;margin-top:var(--s3);max-width:18ch;}
   .intro{color:var(--muted);font-size:17px;max-width:58ch;margin-top:var(--s4);}
 
-  .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s7);margin-top:var(--s7);}
-  .feat div{padding:22px 0;border-top:1px solid var(--hair);}
-  .feat h3{font-size:21px;}
-  .feat p{color:var(--muted);font-size:15px;margin-top:6px;max-width:46ch;}
 
-  .shelves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:center;}
-  .rows{list-style:none;margin-top:var(--s6);}
-  .rows li{display:flex;gap:var(--s4);align-items:baseline;padding:16px 0;border-bottom:1px solid var(--ink);}
-  .rows b{font-size:20px;min-width:160px;}
-  .rows span{color:var(--muted);font-size:15px;}
 
   .priv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s7);align-items:start;}
   .facts{list-style:none;border-top:1px solid var(--hair);}
@@ -99,10 +121,11 @@
   @media(max-width:860px){
     :root{--section-y:68px;}
     .hero{padding-top:44px;}
-    .hero-grid,.priv,.shelves{grid-template-columns:minmax(0,1fr);}
-    .feat{grid-template-columns:minmax(0,1fr);}
+    .hero-grid,.priv,.ch{grid-template-columns:minmax(0,1fr);}
+    .ch.flip .ch-text{order:0;}
+    .ch-text{text-align:left;}
   }
-  @media(max-width:520px){.wrap{padding:0 16px;}.rows li{flex-direction:column;gap:4px;}.rows b{min-width:0;}}
+  @media(max-width:520px){.wrap{padding:0 16px;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
 </style>
 </head>
@@ -129,47 +152,80 @@
           <img src="/vuelta/icon.png" alt="" width="256" height="256" />
           <span class="word">vuelta<i>.</i></span>
         </div>
-        <h1>Every album you hear, remembered.</h1>
-        <p class="lede"><b>vuelta is a diary for albums.</b> Log what you play, rate it, and build a Collection that's yours. It takes a few seconds an album.</p>
+        <h1>For those who know there&rsquo;s more to music.</h1>
+        <p class="lede">vuelta learns from every record you rate and log. <span>The charts get no say.</span></p>
         <div class="status">
           <div><small>Status</small><strong>Coming to the App Store</strong></div>
-          <div><small>For</small><strong>iPhone, iOS 18 or later</strong></div>
+          <div><small>For</small><strong>iPhone</strong></div>
         </div>
       </div>
       <div class="stage">
-        <div class="phone"><div class="screen"><img src="/vuelta/screen-welcome.webp" alt="vuelta's welcome screen: Every album you hear, remembered, over a stack of record sleeves" width="603" height="1307" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" width="700" height="1431" /></div>
+        <div class="phone"><div class="screen"><img src="/vuelta/screen-pick.jpg" alt="vuelta's Today's pick: The Rainbow Children by Prince, with a line on why it was picked" width="603" height="1311" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
       </div>
     </div>
   </div>
 
-  <section><div class="wrap">
-    <span class="label">What it does</span>
-    <h2>The album is the unit. Never the single track.</h2>
-    <div class="feat">
-      <div><h3>Log in seconds</h3><p>Rate in half stars, write a review, add moods and star your favourite tracks. Note whether you own it on vinyl, CD or cassette.</p></div>
-      <div><h3>Today's pick</h3><p>An album and an artist to try every day, chosen to fit your taste, with a line on why it was picked for you.</p></div>
-      <div><h3>Rotation and Top 5</h3><p>The five albums you're living with this week, saved every week, and your five favourites of all time.</p></div>
-      <div><h3>Crates</h3><p>Flick through your Collection one sleeve at a time, by genre or by mood, like a crate in a record shop.</p></div>
-      <div><h3>Your diary</h3><p>A calendar of everything you've logged, your reviews in one place, and a Year in review you can save as an image.</p></div>
-      <div><h3>Records you own</h3><p>A physical collection and a Wantlist, with what each record is going for on Discogs right now.</p></div>
-      <div><h3>Friends</h3><p>Add friends by username, see their Rotation and Collection, and send them an album to try.</p></div>
-      <div><h3>Bring your listening</h3><p>Connect Spotify or Apple Music to see what you've played lately and log it in a tap. Import from a link or from Discogs.</p></div>
+  <section><div class="wrap ch">
+    <div class="ch-text">
+      <h2>Music discovery, <em>reinvented.</em></h2>
+      <p>vuelta follows the links from records you love to ones you&rsquo;ve never heard.</p>
+    </div>
+    <div class="dna" role="img" aria-label="An example link: Thriller by Michael Jackson, 1982, leads to Give Me the Night by George Benson, 1980. Same producer, Quincy Jones.">
+      <div class="rec"><span class="disc"></span><div><b>Thriller</b><small>Michael Jackson, 1982</small></div></div>
+      <div class="via"><span>Same producer</span><strong>Quincy Jones</strong></div>
+      <div class="rec"><span class="disc"></span><div><b>Give Me the Night</b><small>George Benson, 1980</small></div></div>
     </div>
   </div></section>
 
-  <section><div class="wrap shelves">
-    <div>
-      <span class="label">Three shelves</span>
-      <h2>Every album has a place.</h2>
-      <p class="intro">Every album lives on one of three shelves, and moves between them as you go.</p>
-      <ul class="rows">
-        <li><b>Collection</b><span>Everything you've heard, with your ratings and notes.</span></li>
-        <li><b>Saved for later</b><span>Albums to play next. Save one from any album page.</span></li>
-        <li><b>Suggestions</b><span>Albums friends send you, and ones suggested by others.</span></li>
-      </ul>
+  <section><div class="wrap ch flip">
+    <div class="ch-text">
+      <h2>Know the story behind the record.</h2>
+      <p>Every album page tells you how the record was made.</p>
     </div>
     <div class="stage">
-      <div class="phone"><div class="screen"><img src="/vuelta/screen-shelves.webp" alt="vuelta's Three shelves screen: Collection, Saved for later and Suggestions" width="603" height="1307" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" width="700" height="1431" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-story.jpg" alt="An album page for OK Computer by Radiohead, with the story of how it was made and the tracklist" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap ch">
+    <div class="ch-text">
+      <h2>Every record you own, and the ones you want.</h2>
+      <p>Your vinyl, CDs and cassettes, a Wantlist, and what it&rsquo;s all going for on Discogs.</p>
+    </div>
+    <div class="pair">
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-collection.jpg" alt="vuelta's Physical collection, with what it is worth on Discogs" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-wantlist.jpg" alt="vuelta's Wantlist of records to buy" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap ch flip">
+    <div class="ch-text">
+      <h2>Music for the moment you&rsquo;re in.</h2>
+      <p>Sort your records by how they make you feel, then flick through them like a crate.</p>
+    </div>
+    <div class="stage">
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-moods.jpg" alt="vuelta's Collection sorted into mood crates: Chill, Late night, Focus, Energy, Sunday morning and Melancholy" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap ch friends">
+    <div class="ch-text">
+      <h2>See what your friends have on repeat.</h2>
+    </div>
+    <dl>
+      <div><dt>Rotation</dt><dd>The five albums each friend is living with this week.</dd></div>
+      <div><dt>Top 5</dt><dd>Their favourites of all time.</dd></div>
+      <div><dt>Send one</dt><dd>Pass an album to a friend to try.</dd></div>
+    </dl>
+  </div></section>
+
+  <section><div class="wrap ch flip">
+    <div class="ch-text">
+      <h2>2026. Your year, in albums.</h2>
+      <p>A diary of every album you log, and a year in review you can save as an image.</p>
+    </div>
+    <div class="stage">
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-year.jpg" alt="vuelta's Diary showing 2026: albums heard, favourites, records owned, artists and genres" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
     </div>
   </div></section>
 
@@ -177,13 +233,11 @@
     <div>
       <span class="label">Privacy</span>
       <h2>Seen by you, and the friends you choose.</h2>
-      <p class="intro">vuelta keeps your library in your account so it's on every device you sign in on. Nobody sees it except you and the friends you add.</p>
     </div>
     <ul class="facts">
       <li><b>Sign in with Apple.</b> No password to make. Apple can hide your email address from us if you like.</li>
-      <li><b>Friends only.</b> Usernames can't be searched. A friend has to type yours exactly, and you have to accept.</li>
-      <li><b>No ads and no analytics.</b> There's no advertising and no tracking in the app.</li>
-      <li><b>Connections are optional.</b> Spotify and YouTube Music sign-ins stay encrypted on our servers and never reach your phone. You can disconnect at any time.</li>
+      <li><b>Friends only.</b> Usernames can&rsquo;t be searched. A friend has to type yours exactly, and you have to accept.</li>
+      <li><b>No ads and no analytics.</b> There&rsquo;s no advertising and no tracking in the app.</li>
       <li><b>Leave whenever you like.</b> Export everything as JSON or CSV, or delete your account and all of it from Settings.</li>
       <li>Full details are in the <a class="link" href="/vuelta/privacy/">Privacy Policy</a>.</li>
     </ul>
@@ -193,11 +247,10 @@
     <span class="label">Questions</span>
     <h2>Before you ask.</h2>
     <div class="faq">
+      <details><summary>How is Today&rsquo;s pick chosen?</summary><p>From a summary of your taste: the genres, decades and moods you log, and the albums you love. Anthropic&rsquo;s Claude helps choose between the best candidates and write the reason. It&rsquo;s never sent your name or account.</p></details>
       <details><summary>Who can see what I log?</summary><p>You, and the friends you accept. Friends can see your name, picture, the albums in your library with your ratings and reviews, your Rotation and your Top 5. Nobody else can.</p></details>
-      <details><summary>Do I need Spotify or Apple Music?</summary><p>No. You can search for any album and log it yourself. Connecting a service just shows what you've played lately, so logging it takes a tap.</p></details>
-      <details><summary>How is Today's pick chosen?</summary><p>From a summary of your taste: the genres, decades and moods you log, and the albums you love. Anthropic's Claude helps choose between the best candidates and write the reason. It's never sent your name or account.</p></details>
-      <details><summary>Does it work offline?</summary><p>Yes. Everything you log is saved on your iPhone first and syncs when you're back online.</p></details>
-      <details><summary>Can I take my data with me?</summary><p>Yes. Settings, Export your data gives you everything you've logged as JSON or CSV.</p></details>
+      <details><summary>Do I need Spotify or Apple Music?</summary><p>No. You can search for any album and log it yourself. Connecting a service just shows what you&rsquo;ve played lately, so logging it takes a tap.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. Everything you log is saved on your iPhone first and syncs when you&rsquo;re back online.</p></details>
       <details><summary>Is there an Android version?</summary><p>Not at the moment. vuelta is for iPhone.</p></details>
     </div>
   </div></section>
@@ -218,7 +271,7 @@
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; 2026 AEA Solutions Ltd &middot; Registered in England</span>
+  <span>&copy; 2026 AEA Solutions Ltd. Registered in England and Wales, company number 17286465. Registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ.</span>
   <nav aria-label="Legal">
     <a href="/vuelta/privacy/">Privacy Policy</a>
     <a href="/vuelta/terms/">Terms</a>

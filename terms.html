@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms &amp; Conditions - MOTH</title>
   <meta name="description" content="Choose an app to read its terms and conditions." />
+  <meta name="theme-color" content="#000000" />
   <link rel="canonical" href="https://moth.solutions/terms.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -18,93 +19,80 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Space+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#000; --text:#eef2ee; --muted:#828b82; --accent:#2ea863; --border:rgba(120,170,135,0.12);
-      --display:"Space Grotesk",sans-serif; --body:"Inter",sans-serif; --mono:"Space Mono",monospace; }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.7; -webkit-font-smoothing:antialiased; }
-    .wrap { max-width:760px; margin:0 auto; padding:0 32px; }
-    header { border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(12px); }
-    nav { display:flex; align-items:center; justify-content:space-between; height:70px; }
-    .mark { display:inline-flex; align-items:center; gap:11px; font-family:var(--display); font-weight:600; font-size:19px; letter-spacing:0.06em; color:var(--text); text-decoration:none; }
-    .mark .dot { width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); }
-    .back { font-family:var(--mono); font-size:13px; color:var(--muted); text-decoration:none; }
-    .back:hover { color:var(--accent); }
-    main { padding:72px 0 100px; }
-    .eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); }
-    h1 { font-family:var(--display); font-weight:600; font-size:clamp(34px,6vw,52px); letter-spacing:-0.03em; margin:16px 0 10px; }
-    .updated { font-family:var(--mono); font-size:13px; color:var(--muted); margin-bottom:40px; }
-    h2 { font-family:var(--display); font-weight:600; font-size:22px; letter-spacing:-0.01em; margin:42px 0 12px; }
-    h3 { font-family:var(--display); font-weight:500; font-size:17px; letter-spacing:-0.01em; margin:26px 0 8px; color:var(--text); }
-    p, li { color:#c8cec8; font-size:16px; }
-    ul { margin:10px 0 10px 22px; }
-    li { margin-bottom:6px; }
-    strong { color:var(--text); font-weight:600; }
-    a.inline { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
-    .divider { border:none; border-top:1px solid var(--border); margin:48px 0; }
-    .note { border-left:2px solid var(--accent); background:rgba(46,168,99,0.06); padding:14px 18px; margin:24px 0; font-size:14px; color:var(--muted); border-radius:0 8px 8px 0; }
-    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; }
-    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
-    th { font-family:var(--mono); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent); font-weight:500; }
-    td { color:#c8cec8; }
-    td:first-child { color:var(--text); font-weight:500; }
-    .table-scroll { overflow-x:auto; }
-    table.glance td:first-child { width:38%; }
-    .app-head { display:flex; align-items:center; gap:14px; }
-    .app-head img { width:52px; height:52px; border-radius:12px; flex:none; }
-    .app-head .eyebrow { line-height:1.3; }
-    .scope { font-size:14px; color:var(--muted); margin-top:18px; }
-    .scope a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
-    footer .links { display:flex; gap:18px; flex-wrap:wrap; }
-    main .wrap > p + p { margin-top:14px; }
-    a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
-    footer { border-top:1px solid var(--border); padding:34px 0; }
-    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    footer p, footer a { font-family:var(--mono); font-size:12px; color:var(--muted); text-decoration:none; }
-    footer a:hover { color:var(--accent); }
-    .lead { font-size:17px; color:#c8cec8; max-width:560px; }
-    .apps { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:36px 0 48px; padding:0; list-style:none; }
-    .apps li { margin:0; }
-    .app { display:flex; flex-direction:column; align-items:flex-start; gap:12px; height:100%; padding:20px; border:1px solid var(--border); border-radius:14px; text-decoration:none; color:var(--text); scroll-margin-top:90px; transition:border-color .15s ease, background-color .15s ease; }
-    .app:hover { border-color:rgba(46,168,99,0.45); background:rgba(46,168,99,0.04); }
-    .app:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    .app img { width:64px; height:64px; border-radius:15px; }
-    .app .name { font-family:var(--display); font-weight:600; font-size:19px; letter-spacing:-0.01em; line-height:1.2; }
-    .app .meta { font-family:var(--mono); font-size:12px; color:var(--muted); line-height:1.4; }
-    .company { font-size:14px; color:var(--muted); }
-    .company a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
-    @media (max-width:620px) { .apps { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; } .app { padding:16px; } .app img { width:56px; height:56px; border-radius:13px; } }
-    @media (prefers-reduced-motion:reduce) { .app { transition:none; } }
+:root{--bg:#000;--ink:#EEF2EE;--muted:#8C958C;--accent:#2EA863;--pad:clamp(24px,5vw,72px);--ease:cubic-bezier(.2,.7,.2,1);
+  --mark:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad)}
+.mark{display:inline-flex;align-items:center;gap:10px;font-family:var(--mark);font-weight:600;font-size:18px;letter-spacing:.08em;text-decoration:none}
+.mark svg{width:25px;height:25px;display:block}
+.mark circle{fill:var(--accent)}
+.top nav a{display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s}
+.top nav a:hover{border-color:var(--accent)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,6vh,64px);padding:clamp(40px,8vh,96px) var(--pad)}
+.switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);align-self:flex-start}
+.switch a{padding:7px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--muted);transition:color .2s}
+.switch a:hover{color:var(--ink)}
+.switch a[aria-current]{background:var(--ink);color:var(--bg)}
+h1{font-family:var(--mark);font-weight:600;font-size:clamp(56px,10vw,140px);line-height:.92;letter-spacing:-.045em}
+.apps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);max-width:1080px}
+.app{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-decoration:none}
+.app img{width:100%;max-width:120px;aspect-ratio:1;height:auto;border-radius:23%;display:block;box-shadow:0 0 0 0 var(--c);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.app span{font-family:var(--mark);font-weight:600;font-size:clamp(16px,1.4vw,19px);letter-spacing:-.01em;transition:color .25s}
+.app:hover img,.app:focus-visible img{transform:translateY(-6px);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c)}
+.app:hover span,.app:focus-visible span{color:var(--c)}
+.app:focus-visible{outline:none}
+.ask{font-size:14px;color:var(--muted)}
+.ask a{color:var(--ink);text-underline-offset:3px}
+footer{padding:28px var(--pad) 36px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer p{max-width:62em}
+footer nav{display:flex;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (max-width:760px){
+  .apps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+  .top nav a{height:34px;padding:0 13px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.app img,.app span,.switch a,.top nav a{transition:none}.app:hover img{transform:none}}
   </style>
 </head>
 <body>
-  <header><nav class="wrap">
-    <a class="mark" href="/"><span class="dot"></span>MOTH</a>
-    <a class="back" href="/">← Back</a>
-  </nav></header>
+<header class="top">
+  <a class="mark" href="/" aria-label="MOTH, home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 11.5C16 11.5 12.5 6 7.5 6.5C3.5 7 3 12.5 5 16C6.8 19 12 18.5 16 15.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity=".06"/>
+      <path d="M16 11.5C16 11.5 19.5 6 24.5 6.5C28.5 7 29 12.5 27 16C25.2 19 20 18.5 16 15.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity=".06"/>
+      <path d="M16 15.5C13 16.5 11 19 12 22.5C12.6 24.6 14.5 25.5 16 24" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".05"/>
+      <path d="M16 15.5C19 16.5 21 19 20 22.5C19.4 24.6 17.5 25.5 16 24" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".05"/>
+      <line x1="16" y1="10.5" x2="16" y2="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="16" cy="10" r="2.1"/>
+    </svg>MOTH
+  </a>
+  <nav aria-label="Main"><a href="/#contact">Get in touch</a></nav>
+</header>
 
-  <main><div class="wrap">
-    <span class="eyebrow">Legal</span>
-    <h1>Terms &amp; Conditions</h1>
-    <p class="updated">Last updated: 18 December 2026</p>
-    <p class="lead">Each of our apps has its own terms and conditions. Choose an app to read them.</p>
+<main>
+  <nav class="switch" aria-label="Legal documents"><a href="/privacy.html">Privacy</a><a href="/terms.html" aria-current="page">Terms</a></nav>
+  <h1>Terms</h1>
+  <ul class="apps" aria-label="Choose an app">
+      <li><a class="app" id="crowdy" href="/crowdy/terms/" style="--c:#FF4FA3"><img src="/crowdy/icon.png" alt="" width="120" height="120" /><span>Crowdy</span></a></li>
+      <li><a class="app" id="mothtrack" href="/mothtrack/terms/" style="--c:#45C8F5"><img src="/mothtrack/icon.png" alt="" width="120" height="120" /><span>MothTrack</span></a></li>
+      <li><a class="app" id="ilmi" href="/ilmi/terms/" style="--c:#F0A63A"><img src="/ilmi/icon.webp" alt="" width="120" height="120" /><span>ilmi</span></a></li>
+      <li><a class="app" id="vineroot" href="/vineroot/terms/" style="--c:#C4E27A"><img src="/vineroot/icon.png" alt="" width="120" height="120" /><span>Vineroot</span></a></li>
+      <li><a class="app" id="vuelta" href="/vuelta/terms/" style="--c:#FF5A47"><img src="/vuelta/icon.png" alt="" width="120" height="120" /><span>vuelta</span></a></li>
+      <li><a class="app" id="bluntly" href="/bluntly/terms/" style="--c:#A7E635"><img src="/bluntly/icon.png" alt="" width="120" height="120" /><span>Bluntly</span></a></li>
+  </ul>
+  <p class="ask">Questions? <a href="mailto:aeasolutionsltd@gmail.com">aeasolutionsltd@gmail.com</a></p>
+</main>
 
-    <ul class="apps">
-      <li><a class="app" id="crowdy" href="/crowdy/terms/"><img src="/crowdy/icon.png" alt="" width="64" height="64" /><span class="name">Crowdy</span><span class="meta">iPhone and Android</span></a></li>
-      <li><a class="app" id="bluntly" href="/bluntly/terms/"><img src="/bluntly/icon.png" alt="" width="64" height="64" /><span class="name">Bluntly</span><span class="meta">Chrome extension</span></a></li>
-      <li><a class="app" id="mothtrack" href="/mothtrack/terms/"><img src="/mothtrack/icon.png" alt="" width="64" height="64" /><span class="name">MothTrack</span><span class="meta">iPhone</span></a></li>
-      <li><a class="app" id="ilmi" href="/ilmi/terms/"><img src="/ilmi/icon.webp" alt="" width="64" height="64" /><span class="name">ilmi</span><span class="meta">iPhone and iPad</span></a></li>
-      <li><a class="app" id="vineroot" href="/vineroot/terms/"><img src="/vineroot/icon.png" alt="" width="64" height="64" /><span class="name">Vineroot</span><span class="meta">iPhone, iPad and Mac</span></a></li>
-      <li><a class="app" id="vuelta" href="/vuelta/terms/"><img src="/vuelta/icon.png" alt="" width="64" height="64" /><span class="name">vuelta</span><span class="meta">iPhone</span></a></li>
-    </ul>
-
-    <p class="company">All six apps are made by AEA Solutions Ltd, a company registered in England and Wales (registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ). Questions: <a href="mailto:aeasolutionsltd@gmail.com">aeasolutionsltd@gmail.com</a> or our <a href="/#contact">Contact us</a> page.</p>
-  </div></main>
-
-  <footer><div class="wrap">
-    <p>© 2026 AEA Solutions Ltd.</p>
-    <div class="links"><a href="/privacy.html">Privacy Policy</a></div>
-  </div></footer>
+<footer>
+  <p>© 2026 AEA Solutions Ltd. Registered in England and Wales, company number 17286465. Registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ.</p>
+  <nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+</footer>
 </body>
 </html>

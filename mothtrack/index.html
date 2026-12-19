@@ -14,11 +14,11 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
-<meta name="theme-color" content="#000000" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#06132B" />
+<meta name="color-scheme" content="light" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#000;--text:#eef2ee;--muted:#9aa5ad;--muted-2:#7b8891;
@@ -116,17 +116,63 @@
 .phone{width:min(310px,78vw);aspect-ratio:1350/2760;padding:0;background:none;border-radius:16%/7.8%;box-shadow:0 50px 110px rgba(0,0,0,.6);overflow:visible;transform-style:flat;isolation:isolate;}
 .phone .screen,.phone>video{position:absolute;left:5.333%;top:2.5%;width:89.334%;height:95%;border-radius:11.5%/5.3%;overflow:hidden;background:#000;}
 .phone .bezel{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:block;border-radius:0;box-shadow:none;}
+/* ===== MothTrack theme: the app's navy hero over a light canvas, joined by its wave of blues. ===== */
+:root{
+  --bg:#F5FAFD;--text:#091C35;--muted:#475C75;--muted-2:#5F7389;
+  --navy:#06132B;--blue:#005CC7;--sky:#45C7FF;--aqua:#4DD6FA;--tick:#1F9D6B;
+  --mt:#005CC7;--mt-2:#005CC7;--line:rgba(9,28,53,.10);
+  --display:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"Inter",system-ui,sans-serif;
+}
+body::before{display:none;}
+header{background:rgba(6,19,43,.9);border-bottom:1px solid rgba(255,255,255,.06);color:#E8F5FD;}
+.home{font-weight:700;letter-spacing:.06em;}
+.back{font-family:var(--body);font-size:13px;color:#9FB4CC;}
+.back:hover{color:var(--aqua);}
+.hero{color:#E8F5FD;padding-bottom:28px;}
+.hero{background:var(--navy);box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax);}
+.hero h1{color:#fff;font-weight:800;letter-spacing:-.04em;}
+.hero .lede{color:#A9BED6;}
+.id .name{color:#fff;font-weight:800;letter-spacing:-.03em;}
+.soon{font-family:var(--body);font-weight:600;letter-spacing:.08em;color:var(--aqua);border-color:rgba(77,214,250,.4);}
+.store{background:#fff;color:var(--navy);border:0;border-radius:14px;margin-top:32px;}
+.store small{font-family:var(--body);font-weight:500;color:var(--muted);}
+.store:hover{background:#E3F4FD;}
+.stage::before{background:radial-gradient(circle,rgba(5,122,232,.4),transparent 66%);filter:blur(10px);}
+.wave{display:block;width:100%;height:clamp(64px,9vw,132px);margin-top:-1px;}
+.wave + section{border-top:0;padding-top:40px;}
+.mono{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--blue);}
+h2{font-weight:800;letter-spacing:-.035em;color:var(--text);}
+section{border-top:1px solid var(--line);}
+.feat{gap:16px;}
+.feat div{background:#fff;border:1px solid rgba(9,28,53,.06);border-radius:20px;padding:22px 22px 24px;box-shadow:0 14px 30px -26px rgba(9,28,53,.45);}
+.feat h3,.steps h3{font-weight:700;font-size:18px;letter-spacing:-.015em;}
+.steps li{background:#fff;border:1px solid rgba(9,28,53,.06);border-radius:20px;padding:22px;box-shadow:0 14px 30px -26px rgba(9,28,53,.45);}
+.steps li::before{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--body);font-weight:800;font-size:13px;}
+.facts{border-top:0;display:grid;gap:10px;}
+.facts li{position:relative;background:#fff;border:1px solid rgba(9,28,53,.08);border-radius:16px;padding:14px 18px 14px 48px;}
+.facts li::before{content:"\2713";position:absolute;left:18px;top:14px;font-weight:800;color:var(--tick);}
+.priv .facts li:last-child{background:none;border:0;padding-left:0;}
+.priv .facts li:last-child::before{display:none;}
+.facts b{color:var(--text);font-weight:600;}
+.link{color:var(--blue);}
+.faq,details{border-color:var(--line);}
+summary{font-weight:600;font-size:17px;}
+summary::after{font-family:var(--body);font-weight:700;color:var(--blue);}
+.support a.mail{font-weight:800;color:var(--blue);}
+footer{border-top:1px solid var(--line);}
+footer .wrap{font-family:var(--body);font-size:13px;color:var(--muted);}
+footer a:hover{color:var(--blue);}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="home" href="/" aria-label="MOTH home">
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M16 11.5C16 11.5 12.5 6 7.5 6.5C3.5 7 3 12.5 5 16C6.8 19 12 18.5 16 15.5" stroke="#eef2ee" stroke-width="1.6" fill="rgba(238,242,238,.06)"/>
-      <path d="M16 11.5C16 11.5 19.5 6 24.5 6.5C28.5 7 29 12.5 27 16C25.2 19 20 18.5 16 15.5" stroke="#eef2ee" stroke-width="1.6" fill="rgba(238,242,238,.06)"/>
-      <path d="M16 15.5C13 16.5 11 19 12 22.5C12.6 24.6 14.5 25.5 16 24" stroke="#eef2ee" stroke-width="1.5" fill="rgba(238,242,238,.05)"/>
-      <path d="M16 15.5C19 16.5 21 19 20 22.5C19.4 24.6 17.5 25.5 16 24" stroke="#eef2ee" stroke-width="1.5" fill="rgba(238,242,238,.05)"/>
-      <line x1="16" y1="10.5" x2="16" y2="24" stroke="#eef2ee" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M16 11.5C16 11.5 12.5 6 7.5 6.5C3.5 7 3 12.5 5 16C6.8 19 12 18.5 16 15.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity=".06"/>
+      <path d="M16 11.5C16 11.5 19.5 6 24.5 6.5C28.5 7 29 12.5 27 16C25.2 19 20 18.5 16 15.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity=".06"/>
+      <path d="M16 15.5C13 16.5 11 19 12 22.5C12.6 24.6 14.5 25.5 16 24" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".05"/>
+      <path d="M16 15.5C19 16.5 21 19 20 22.5C19.4 24.6 17.5 25.5 16 24" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".05"/>
+      <line x1="16" y1="10.5" x2="16" y2="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       <circle cx="16" cy="10" r="2.1" fill="#2ea863"/>
     </svg>MOTH
   </a>
@@ -144,13 +190,14 @@
         </div>
         <h1>Your money. The whole picture.</h1>
         <p class="lede">A calmer way to track your net worth. Bring your accounts together, check in each month, and see how your financial picture changes.</p>
-        <a class="store" href="https://apps.apple.com/gb/app/networth-tracker-mothtrack/id6818509778" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#eef2ee" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.8-3.6 2.1-1.5 2.7-.4 6.6 1.1 8.8.7 1 1.6 2.2 2.7 2.2 1 0 1.4-.7 2.7-.7s1.6.7 2.7.7 1.9-1 2.6-2c.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.5zM14.3 6.4c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6.9.1 1.8-.5 2.5-1.2z"/></svg><span><small>Download on the</small>App Store</span></a>
+        <a class="store" href="https://apps.apple.com/gb/app/networth-tracker-mothtrack/id6818509778" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.8-3.6 2.1-1.5 2.7-.4 6.6 1.1 8.8.7 1 1.6 2.2 2.7 2.2 1 0 1.4-.7 2.7-.7s1.6.7 2.7.7 1.9-1 2.6-2c.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.5zM14.3 6.4c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6.9.1 1.8-.5 2.5-1.2z"/></svg><span><small>Download on the</small>App Store</span></a>
       </div>
       <div class="stage">
         <div class="phone"><video src="/mothtrack/insights.mp4" poster="/mothtrack/insights-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="MothTrack Insights screen in demo mode, showing net worth over time"></video><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" width="700" height="1431" /></div>
       </div>
     </div>
   </div>
+  <svg class="wave" viewBox="0 0 1440 152" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V106C1180 150 940 56 700 86S230 138 0 98Z" fill="#CDEFFC"/><path d="M0 0H1440V92C1180 136 940 42 700 72S230 124 0 84Z" fill="#45C7FF"/><path d="M0 0H1440V80C1180 124 940 30 700 60S230 112 0 72Z" fill="#057AE8"/><path d="M0 0H1440V70C1180 114 940 20 700 50S230 102 0 62Z" fill="#06132B"/></svg>
 
   <section><div class="wrap">
     <span class="mono">What it does</span>
@@ -221,7 +268,7 @@
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; 2026 AEA Solutions Ltd &middot; Registered in England</span>
+  <span>&copy; 2026 AEA Solutions Ltd. Registered in England and Wales, company number 17286465. Registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ.</span>
   <nav aria-label="Legal">
     <a href="/mothtrack/privacy/">Privacy Policy</a>
     <a href="/mothtrack/terms/">Terms</a>
