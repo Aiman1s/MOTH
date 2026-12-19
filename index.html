@@ -184,10 +184,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .contact{padding:120px var(--pad) 96px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px}
 .contact h2{font-family:var(--mark);font-weight:600;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.03em;line-height:1.05}
 .contact .line{margin-top:12px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;padding:30px;border-radius:20px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--ink) 4%,var(--bg));box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
-label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px;padding:30px;border-radius:20px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--ink) 4%,var(--bg));box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:13px;color:var(--muted)}
 label.full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 ::placeholder{color:color-mix(in srgb,var(--muted) 65%,transparent)}
 select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238C958C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:12px 8px}
@@ -201,7 +201,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid color-mix(in srgb,var(-
 footer nav{display:flex;gap:20px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
-@media (max-width:899px){.contact{grid-template-columns:1fr;padding-top:88px}form{grid-template-columns:1fr}}
+@media (max-width:899px){.contact{grid-template-columns:1fr;padding-top:88px}form{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){form{padding:22px 18px;border-radius:18px}}
 
 @media (prefers-reduced-motion:reduce){
@@ -425,11 +425,19 @@ footer a:hover{color:var(--ink)}
     current = app;
     root.setAttribute("data-app", app);
     if (meta) meta.setAttribute("content", bg[app] || "#000000");
-    layers.forEach(function (l) {
+  }
+
+  // Only the screen on top plays: the incoming one starts as soon as it begins to rise, already
+  // loaded (warmVideos), and the one it covers holds still. shown[i] is how far layer i has risen.
+  function syncVideos(shown) {
+    var top = -1;
+    if (shown) shown.forEach(function (t, i) { if (t > 0) top = i; });
+    layers.forEach(function (l, i) {
       var v = l.querySelector("video");
       if (!v) return;
-      if (l.getAttribute("data-app") === app && wide.matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else v.pause();
+      var on = top === i && current !== "moth";
+      if (on && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!on && !v.paused) v.pause();
     });
   }
 
@@ -438,7 +446,8 @@ footer a:hover{color:var(--ink)}
     var mid = innerHeight / 2, span = innerHeight * 0.4, app = "moth";
     zones.forEach(function (z) { if (z.getBoundingClientRect().top <= mid) app = z.getAttribute("data-app"); });
     setApp(app);
-    if (!wide.matches) return;
+    if (!wide.matches) { syncVideos(null); return; }
+    var shown = layers.map(function (l, i) { return i === 0 ? 1 : 0; });
     // Bluntly, last in line, lives in a browser window: the phone stretches into one and stays that way to the end
     stage.classList.toggle("is-browser", blStep.getBoundingClientRect().top <= mid);
     // the next app's screen rises into the device as its text reaches the middle of the window
@@ -446,11 +455,25 @@ footer a:hover{color:var(--ink)}
       var l = layerFor[steps[i].getAttribute("data-app")];
       if (!l || l === layers[0]) continue;
       var top = steps[i].getBoundingClientRect().top;
-      if (l.classList.contains("fade")) { l.classList.toggle("on", top <= mid); continue; }
+      if (l.classList.contains("fade")) { l.classList.toggle("on", top <= mid); shown[layers.indexOf(l)] = top <= mid ? 1 : 0; continue; }
       var t = still.matches ? (top <= mid ? 1 : 0) : Math.min(1, Math.max(0, (mid + span / 2 - top) / span));
       l.style.clipPath = t >= 1 ? "none" : "inset(" + ((1 - t) * 100).toFixed(2) + "% 0 0 0)";
+      shown[layers.indexOf(l)] = t;
     }
+    syncVideos(shown);
   }
+
+  // On wide screens, fetch the device's videos once the page has loaded, so the first scroll
+  // never waits on a download mid-wipe. Narrow screens show stills and never fetch them.
+  function warmVideos() {
+    if (!wide.matches) return;
+    layers.forEach(function (l) {
+      var v = l.querySelector("video");
+      if (v && v.readyState === 0 && v.paused) { v.preload = "auto"; v.load(); }
+    });
+  }
+  if (document.readyState === "complete") setTimeout(warmVideos, 300);
+  else addEventListener("load", function () { setTimeout(warmVideos, 300); });
   function request() { if (!queued) { queued = true; requestAnimationFrame(function () { frame(); heroScroll(); }); } }
 
   // ---------- hero: the moth swarm from the old site ----------
