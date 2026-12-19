@@ -67,9 +67,9 @@
   <main><div class="wrap">
     <div class="app-head"><img src="/mothtrack/icon.png" alt="" width="52" height="52" /><span class="eyebrow">MothTrack</span></div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 18 December 2026</p>
+    <p class="updated">Last updated: 19 December 2026</p>
 
-    <p>This Privacy Policy explains how <strong>AEA Solutions Ltd</strong> ("AEA Solutions", "we", "us", "our") collects, uses, and protects your information when you use <strong>MothTrack</strong>, a personal net worth tracker app for iPhone.</p>
+    <p>This Privacy Policy explains how <strong>AEA Solutions Ltd</strong> ("AEA Solutions", "we", "us", "our") collects, uses, and protects your information when you use <strong>MothTrack</strong>, a personal net worth tracker app for iPhone, iPad and Mac.</p>
     <p>AEA Solutions Ltd is a company registered in England and Wales (registered office: 7 Woodvale Grove, Bolton, England, BL3 3HQ) and is the data controller responsible for your personal data under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
     <p class="scope">This policy covers MothTrack only. Each of our apps has its own: <a href="/privacy.html">see all apps</a>.</p>
 
@@ -80,21 +80,22 @@
     <table class="glance">
       <tbody>
         <tr><td>Accounts required</td><td>No</td></tr>
-        <tr><td>Personal data collected</td><td>Purchase and related technical data via RevenueCat. Your financial records are stored on your device and are not sent to us</td></tr>
-        <tr><td>Data leaves your device</td><td>Purchase and related technical data, to RevenueCat and Apple. Financial records are never sent to us. They are included in your iPhone's own backup, which may be iCloud Backup, and in any backup file you export</td></tr>
-        <tr><td>Analytics / advertising trackers</td><td>No advertising; see Section 2.5</td></tr>
+        <tr><td>Personal data collected</td><td>Purchase and related technical data via RevenueCat. Your financial records are stored on your device, and in an encrypted copy in your own iCloud if you turn on iCloud sync. They are not sent to us</td></tr>
+        <tr><td>Data leaves your device</td><td>Purchase and related technical data, to RevenueCat and Apple. Financial records are never sent to us. If you turn on iCloud sync, an encrypted copy goes to your own iCloud, and only your devices can decrypt it (Section 2.5). Records are also included in your device's own backup, which may be iCloud Backup, and in any backup file you export</td></tr>
+        <tr><td>Analytics / advertising trackers</td><td>No advertising; see Section 2.6</td></tr>
         <tr><td>Data sold for money</td><td>No</td></tr>
       </tbody>
     </table>
     </div>
 
     <h2>2. How MothTrack handles your data</h2>
-    <p>MothTrack is a personal net worth tracker for iPhone. It is available on the App Store. MothTrack has no user accounts: there is no sign-up, login, or MothTrack account held on our servers.</p>
+    <p>MothTrack is a personal net worth tracker for iPhone, iPad and Mac, with the same privacy rules on each. It is available on the App Store. MothTrack has no user accounts: there is no sign-up, login, or MothTrack account, and we run no server that holds your data.</p>
 
     <h3>2.1 Your financial records are stored on your device</h3>
-    <p>The information you enter into MothTrack is stored on your iPhone. <strong>We do not collect or receive it: we do not operate a server it is sent to, and we cannot see, access, or restore it.</strong> This includes:</p>
+    <p>The information you enter into MothTrack is stored on your device and, only if you turn on iCloud sync, in an encrypted copy in your own iCloud (Section 2.5). <strong>We do not collect or receive it: we do not operate a server it is sent to, and we cannot see, access, or restore it.</strong> This includes:</p>
     <ul>
       <li>account names and types, balances, assets and liabilities, balance history, and contribution entries;</li>
+      <li>commitments, the fixed payments you choose to track;</li>
       <li>monthly notes;</li>
       <li>your date of birth, which the app asks for during setup and uses only to show progress by age;</li>
       <li>household labels and ownership choices (for example You, Partner, or Joint);</li>
@@ -117,28 +118,38 @@
     </ul>
 
     <h3>2.4 Backups and exports</h3>
-    <p>MothTrack does not send your records to us, and we do not run a backup service. Your records are included in your iPhone's own backup. If iCloud Backup is switched on, Apple stores a copy in your iCloud account; if you back up to a computer, a copy is kept on that computer. Those backups are made by your device under your Apple account and are governed by Apple's terms and privacy policy. We never receive them. You can also export a password-protected, encrypted backup file whenever you choose, including after a membership has ended, and restore from it later.</p>
+    <p>MothTrack does not send your records to us, and we do not run a backup service. Your records are included in your device's own backup. If iCloud Backup is switched on, Apple stores a copy in your iCloud account; if you back up to a computer, a copy is kept on that computer. Those backups are made by your device under your Apple account and are governed by Apple's terms and privacy policy. We never receive them. You can also export a password-protected, encrypted backup file whenever you choose, including after a membership has ended, and restore from it later.</p>
     <ul>
       <li>You decide where an exported file is saved or shared. If you save it to iCloud Drive or another provider, that provider's own terms and privacy practices apply to it.</li>
-      <li><strong>We cannot recover your records for you. If you lose, erase, or replace your device, they can be restored only from your iPhone's own backup or from a backup file you exported.</strong> We also cannot recover a backup if you forget its password.</li>
+      <li><strong>We cannot recover your records for you. If you lose, erase, or replace your device, they can be restored only from your device's own backup, from a backup file you exported, or from your iCloud sync copy if sync was on.</strong> We also cannot recover a backup if you forget its password.</li>
     </ul>
 
-    <h3>2.5 Advertising and analytics</h3>
+    <h3>2.5 iCloud sync (optional)</h3>
+    <p>iCloud sync is off by default, and you choose it for each device. MothTrack offers it once during setup ("Not now" or "Sync with iCloud"), and you can switch it on or off at any time in Settings &gt; iCloud. With sync off, MothTrack works exactly as before, as described in Sections 2.1 and 2.4.</p>
+    <ul>
+      <li><strong>What is synced.</strong> When sync is on, MothTrack keeps one encrypted copy of your MothTrack data in your own iCloud Drive. It sits in the app's private iCloud container, so you won't see it in the Files app. The copy holds your accounts, balances and history, commitments, notes and settings. It doesn't include settings that belong to one device, such as app lock and setup progress.</li>
+      <li><strong>How it is protected.</strong> The copy is encrypted on your device (AES-256-GCM) before it is uploaded. The key is kept in your iCloud Keychain, which Apple end-to-end encrypts, so only your own devices can decrypt the copy. Apple can't read it, and neither can we.</li>
+      <li><strong>We have no access.</strong> We run no server, we receive none of this data, and we have no access to your iCloud account. Sync happens directly between your devices and your iCloud account, under Apple's iCloud terms and <a class="inline" href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+      <li><strong>Turning sync off.</strong> You choose "Keep in iCloud" or "Remove from iCloud". Remove deletes the iCloud copy and its key. If another of your devices still has sync on, that device can put its own copy back, and the app tells you this.</li>
+    </ul>
+    <p>iCloud sync is separate from your device's own iCloud Backup, described in Section 2.4.</p>
+
+    <h3>2.6 Advertising and analytics</h3>
     <p>MothTrack has no ads or advertising tracking. It contains no advertising SDK, and it does not include a general-purpose behavioural analytics SDK. The only third-party service in the app is RevenueCat, used for purchases as described in Section 2.2.</p>
 
-    <h3>2.6 Removing your data</h3>
-    <p>Because we do not hold your records, you control them directly. You can erase everything from inside the app (Settings &gt; Delete all data), and deleting the app also removes the records it stored on that device. Please note that this is separate from four other things:</p>
+    <h3>2.7 Removing your data</h3>
+    <p>Because we do not hold your records, you control them directly. You can erase everything from inside the app (Settings &gt; Delete all data, then Delete everything), and deleting the app also removes the records it stored on that device. If iCloud sync is on, Delete everything also removes the iCloud copy and its key. Your other devices keep what they hold until you delete it there too. Please note that erasing is separate from four other things:</p>
     <ul>
       <li>deleting the app does <strong>not</strong> cancel a subscription; subscriptions are managed in your Apple account settings;</li>
       <li>it does not delete backup files you have already exported, which remain wherever you saved them;</li>
-      <li>it does not remove copies already contained in a backup of your device, for example in iCloud, which are replaced or removed according to your backup settings; and</li>
+      <li>it does not remove copies already contained in a backup of your device, for example in iCloud Backup, which are replaced or removed according to your backup settings; and</li>
       <li>it does not erase purchase records held by Apple or RevenueCat, which they retain in accordance with their own policies and legal obligations.</li>
     </ul>
 
-    <h3>2.7 Support</h3>
+    <h3>2.8 Support</h3>
     <p>If you email us about MothTrack, we receive your email address and whatever you choose to include, and we use it to respond to you and keep a record of the request. We keep support emails for up to 24 months after the conversation ends, and then delete them. This is separate from the records stored in the app, which we cannot see. Please do not send us backup files or backup passwords. You can reach us at <a class="inline" href="mailto:help@moth.solutions">help@moth.solutions</a> or through the contact form at <a class="inline" href="https://moth.solutions/#contact">moth.solutions/#contact</a>.</p>
 
-    <h3>2.8 Why we process this, and for how long</h3>
+    <h3>2.9 Why we process this, and for how long</h3>
     <ul>
       <li><strong>Managing your membership</strong> (checking purchases, granting and restoring access): necessary to perform our contract with you.</li>
       <li><strong>Subscription reporting</strong> (aggregated figures on purchases and renewals): our legitimate interest in understanding and running the product.</li>
@@ -161,7 +172,7 @@
     <p>Some of our service providers are located outside the UK (for example, in the United States). Where personal data is transferred internationally, we rely on safeguards recognised under UK GDPR, such as the UK International Data Transfer Agreement / Addendum or an adequacy decision.</p>
 
     <h2>5. Legal bases (UK GDPR)</h2>
-    <p>Section 2.8 sets out why we process each kind of data and for how long. In summary, our bases are <strong>performance of a contract</strong> (managing your membership), <strong>legitimate interests</strong> (subscription reporting and support), and <strong>legal obligation</strong> (accounting and tax records).</p>
+    <p>Section 2.9 sets out why we process each kind of data and for how long. In summary, our bases are <strong>performance of a contract</strong> (managing your membership), <strong>legitimate interests</strong> (subscription reporting and support), and <strong>legal obligation</strong> (accounting and tax records).</p>
 
     <h2>6. Security</h2>
     <p>We use appropriate technical and organisational measures to protect your data, including encryption in transit and access controls. No system is perfectly secure, but we take reasonable steps to protect your information and will notify you and the ICO of any breach where required by law.</p>
