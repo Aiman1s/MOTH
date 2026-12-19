@@ -37,7 +37,6 @@
   /* Side A / Side B: one button under the first phone. It shows the side that's playing;
      press it to turn the record over. The page never follows the system setting. */
   .sw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:4px 14px 4px 4px;border:1px solid var(--ink);border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:background .2s ease,color .2s ease,border-color .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent;}
-  .sw:hover{background:var(--ink);color:var(--paper);}
   .sw:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
   .sw.peek{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent);}
   .sw-rec{display:block;flex:none;width:26px;height:26px;perspective:200px;}
@@ -54,7 +53,7 @@
   .sw-roll{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.45,0,.25,1);}
   .sw-roll span{display:block;height:13px;}
   html[data-side="b"] .sw-roll,.sw.peek .sw-roll{transform:translateY(-13px);}
-  @media (hover:hover){.sw:hover .sw-rec{animation:sw-play 1.8s linear infinite;}}
+  @media (hover:hover){.sw:hover{background:var(--ink);color:var(--paper);}.sw:hover .sw-rec{animation:sw-play 1.8s linear infinite;}}
   @keyframes sw-play{to{transform:rotate(360deg);}}
   html[data-side="b"]{--paper:#121110;--ink:#EDE7DC;--muted:#9C948A;--red:#FF5A47;--hair:#34302C;--stone:#1E1C19;color-scheme:dark;}
   html[data-side="b"] .id img{box-shadow:0 0 0 1px rgba(237,231,220,.3);}
@@ -152,7 +151,7 @@
     .ch.flip .ch-text{order:0;}
     .ch-text{text-align:left;}
   }
-  @media(max-width:520px){.wrap{padding:0 16px;}.sw{padding:7px 14px 7px 7px;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
+  @media(max-width:520px){.wrap{padding:0 16px;}.hero{padding-bottom:48px;}.sw{padding:7px 14px 7px 7px;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
 </style>
 </head>
