@@ -184,14 +184,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .contact{padding:120px var(--pad) 96px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px}
 .contact h2{font-family:var(--mark);font-weight:600;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.03em;line-height:1.05}
 .contact .line{margin-top:12px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
-label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;padding:30px;border-radius:20px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--ink) 4%,var(--bg));box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
 label.full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:8px 0;border-radius:0}
-select{appearance:none;cursor:pointer}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+::placeholder{color:color-mix(in srgb,var(--muted) 65%,transparent)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238C958C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:12px 8px}
 select option{color:#000}
-textarea{resize:vertical;min-height:96px}
-.send{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+textarea{resize:vertical;min-height:120px}
+.send{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
 .send button{cursor:pointer;font-family:inherit}
 #cfNote{font-size:14px;color:var(--muted)}
 #cfNote a{color:var(--ink)}
@@ -200,6 +202,7 @@ footer nav{display:flex;gap:20px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 @media (max-width:899px){.contact{grid-template-columns:1fr;padding-top:88px}form{grid-template-columns:1fr}}
+@media (max-width:520px){form{padding:22px 18px;border-radius:18px}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -378,12 +381,12 @@ footer a:hover{color:var(--ink)}
       <p class="line">Questions, problems or ideas about any of our apps.</p>
     </div>
     <form id="contactForm">
-      <label>Name<input name="name" type="text" autocomplete="name" required /></label>
-      <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+      <label>Name<input name="name" type="text" placeholder="Your name" autocomplete="name" required /></label>
+      <label>Email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></label>
       <label class="full">App
         <select name="product"><option>Crowdy</option><option>MothTrack</option><option>ilmi</option><option>Vineroot</option><option>vuelta</option><option>Bluntly</option><option>General question</option></select>
       </label>
-      <label class="full">Message<textarea name="message" rows="4" required></textarea></label>
+      <label class="full">Message<textarea name="message" rows="4" placeholder="How can we help?" required></textarea></label>
       <div class="send"><button class="btn solid" type="submit">Send</button><span id="cfNote">Opens your email app. Or write to <a href="mailto:help@moth.solutions">help@moth.solutions</a></span></div>
     </form>
   </section>
