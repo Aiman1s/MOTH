@@ -35,20 +35,34 @@
   .back{font-family:var(--mono);font-size:12px;color:var(--muted);}
   .back:hover{color:var(--red);}
   .tools{display:flex;align-items:center;gap:22px;}
-  /* Side A (light) / Side B (dark). The visitor turns the record over; the page never follows the system setting. */
-  .side{display:inline-flex;border:1px solid var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;}
-  .side button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;color:var(--ink);transition:background .2s ease,color .2s ease;}
-  .side button+button{border-left:1px solid var(--ink);}
-  .side button b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid currentColor;font-size:9px;letter-spacing:0;}
-  .side button[aria-pressed="true"]{background:var(--ink);color:var(--paper);cursor:default;}
-  .side button[aria-pressed="true"] b{background:var(--red);border-color:var(--red);color:#fff;}
-  .side button:not([aria-pressed="true"]):hover{color:var(--red);}
-  .side button:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  /* Side A / Side B: one button, top right. It shows the side that's playing; press it to turn the record over.
+     The page never follows the system setting. */
+  .sw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:4px 14px 4px 4px;border:1px solid var(--ink);border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:background .2s ease,color .2s ease,border-color .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent;}
+  .sw:hover{background:var(--ink);color:var(--paper);}
+  .sw:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+  .sw.peek{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent);}
+  .sw-rec{display:block;flex:none;width:26px;height:26px;perspective:200px;}
+  .sw-disc{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,0,.25,1);}
+  html[data-side="b"] .sw-disc,.sw.peek .sw-disc{transform:rotateY(180deg);}
+  .sw-face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:conic-gradient(from 25deg,transparent 0 22deg,rgba(255,255,255,.2) 38deg,transparent 56deg 202deg,rgba(255,255,255,.12) 218deg,transparent 236deg),
+      repeating-radial-gradient(circle,#0f0e0d 0 .7px,#24221f .7px 1.5px);
+    box-shadow:0 0 0 1px rgba(127,120,110,.45);}
+  .sw-face.b{transform:rotateY(180deg);}
+  .sw-face i{position:absolute;inset:24%;border-radius:50%;display:grid;place-items:center;font:700 8px/1 var(--sans);letter-spacing:0;background:#C4221B;color:#F4F0E8;}
+  .sw-face.b i{background:#EDE7DC;color:#C4221B;}
+  .sw-text{display:block;height:13px;line-height:13px;overflow:hidden;}
+  .sw-roll{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.45,0,.25,1);}
+  .sw-roll span{display:block;height:13px;}
+  html[data-side="b"] .sw-roll,.sw.peek .sw-roll{transform:translateY(-13px);}
+  @media (hover:hover){.sw:hover .sw-rec{animation:sw-play 1.8s linear infinite;}}
+  @keyframes sw-play{to{transform:rotate(360deg);}}
   html[data-side="b"]{--paper:#121110;--ink:#EDE7DC;--muted:#9C948A;--red:#FF5A47;--hair:#34302C;--stone:#1E1C19;color-scheme:dark;}
   html[data-side="b"] .id img{box-shadow:0 0 0 1px rgba(237,231,220,.3);}
   html[data-side="b"] .phone{filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));}
   ::view-transition-old(*),::view-transition-new(*){animation:none;mix-blend-mode:normal;backface-visibility:hidden;}
   ::view-transition-image-pair(*){perspective:1400px;}
+  ::view-transition-old(vflip){opacity:0;}
   .label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;}
 
   h1,h2,h3{font-weight:700;letter-spacing:-.025em;text-wrap:balance;}
@@ -139,7 +153,7 @@
     .ch.flip .ch-text{order:0;}
     .ch-text{text-align:left;}
   }
-  @media(max-width:520px){.wrap{padding:0 16px;}.back{display:none;}.side button{min-height:40px;box-sizing:border-box;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
+  @media(max-width:520px){.wrap{padding:0 16px;}.back{display:none;}.sw{padding:7px 14px 7px 7px;}.pair .phone{width:44vw;}.dna{padding:22px 18px;}.friends dl div{grid-template-columns:minmax(0,1fr);gap:2px;}}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
 </style>
 </head>
@@ -156,13 +170,14 @@
     </svg>MOTH
   </a>
   <div class="tools">
-    <div class="side" role="group" aria-label="Light or dark">
-      <button type="button" data-to="a" aria-pressed="true"><b>A</b>Light</button>
-      <button type="button" data-to="b" aria-pressed="false"><b>B</b>Dark</button>
-    </div>
+    <button class="sw" type="button" aria-pressed="false" aria-label="Dark mode">
+      <span class="sw-rec" aria-hidden="true"><span class="sw-disc"><span class="sw-face a"><i>A</i></span><span class="sw-face b"><i>B</i></span></span></span>
+      <span class="sw-text" aria-hidden="true"><span class="sw-roll"><span>Light mode</span><span>Dark mode</span></span></span>
+    </button>
     <a class="back" href="/">&larr; moth.solutions</a>
   </div>
 </div></header>
+
 
 <main>
   <div class="wrap hero">
@@ -180,7 +195,7 @@
         </div>
       </div>
       <div class="stage">
-        <div class="phone"><div class="screen"><img src="/vuelta/screen-pick.jpg" alt="vuelta's Today's pick: The Rainbow Children by Prince, with a line on why it was picked" width="603" height="1311" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+        <div class="phone"><div class="screen"><img src="/vuelta/screen-pick-v2.jpg" data-dark="/vuelta/screen-pick-dark.jpg" alt="vuelta's Today's pick: The Rainbow Children by Prince, with a line on why it was picked" width="603" height="1311" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
       </div>
     </div>
   </div>
@@ -203,7 +218,7 @@
       <p>Every album page tells you how the record was made.</p>
     </div>
     <div class="stage">
-      <div class="phone"><div class="screen"><img src="/vuelta/screen-story.jpg" alt="An album page for OK Computer by Radiohead, with the story of how it was made and the tracklist" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
+      <div class="phone"><div class="screen"><img src="/vuelta/screen-story-v2.jpg" data-dark="/vuelta/screen-story-dark.jpg" alt="An album page for OK Computer by Radiohead, with the story of how it was made and the tracklist" width="603" height="1311" loading="lazy" /></div><img class="bezel" src="/iphone-bezel.webp" alt="" aria-hidden="true" /></div>
     </div>
   </div></section>
 
@@ -300,11 +315,12 @@
   </nav>
 </div></footer>
 <script>
-/* Side A / Side B: the page and the screens turn over to the app's dark mode.
-   A circle spreads from the switch like a record's edge, and phones on screen flip edge-on to their dark screen. */
+/* Side A / Side B: press the button to turn the record over; the page and screens turn to the app's dark mode.
+   A circle spreads from the button, and phones on screen flip edge-on to their dark screen.
+   Until it's been hovered or pressed, the button peeks at Side B a few times so it reads as something to press. */
 (function(){
   var root=document.documentElement, meta=document.querySelector('meta[name="theme-color"]');
-  var btns=[].slice.call(document.querySelectorAll('.side button'));
+  var flip=document.querySelector('.sw'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var imgs=[].slice.call(document.querySelectorAll('img[data-dark]'));
   imgs.forEach(function(i){i.setAttribute('data-light',i.getAttribute('src'));});
   var warmed=false;
@@ -314,13 +330,14 @@
     if(side==='b')root.setAttribute('data-side','b');else root.removeAttribute('data-side');
     imgs.forEach(function(i){i.src=i.getAttribute(side==='b'?'data-dark':'data-light');});
     if(meta)meta.setAttribute('content',side==='b'?'#121110':'#F4F0E8');
-    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-to')===side));});
+    flip.setAttribute('aria-pressed',String(side==='b'));
   }
   function onScreen(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
   function turn(side,from){
     if(side===current())return;
     warm();
-    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply(side);return;}
+    if(reduced||!document.startViewTransition){apply(side);return;}
+    flip.style.viewTransitionName='vflip';
     var r=from.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
     var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
     var phones=[].slice.call(document.querySelectorAll('.phone')).filter(function(p){return onScreen(p)&&p.querySelector('img[data-dark]');});
@@ -338,12 +355,18 @@
         root.animate({transform:['rotateY(-90deg)','rotateY(0deg)']},{duration:340,delay:d+240,easing:'cubic-bezier(0,.55,.45,1)',fill:'both',pseudoElement:'::view-transition-new('+name+')'});
       });
     });
-    t.finished.finally(function(){phones.forEach(function(p){p.style.viewTransitionName='';});});
+    t.finished.finally(function(){flip.style.viewTransitionName='';phones.forEach(function(p){p.style.viewTransitionName='';});});
   }
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){turn(b.getAttribute('data-to'),b);});
-    b.addEventListener('pointerenter',warm);b.addEventListener('focus',warm);
-  });
+  var touched=false,peeks=0;
+  function peek(){
+    if(touched||reduced||peeks>=3||current()==='b')return;
+    peeks++;flip.classList.add('peek');
+    setTimeout(function(){flip.classList.remove('peek');setTimeout(peek,4500);},1300);
+  }
+  setTimeout(peek,1600);
+  function found(){touched=true;flip.classList.remove('peek');warm();}
+  flip.addEventListener('click',function(){found();turn(current()==='b'?'a':'b',flip);});
+  flip.addEventListener('pointerenter',found);flip.addEventListener('focus',found);
 })();
 </script>
 </body>
