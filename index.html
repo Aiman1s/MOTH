@@ -172,6 +172,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .step{min-height:auto;max-width:none;padding:72px 24px 64px}
   .m-shot{display:block;width:min(250px,66vw);aspect-ratio:600/1304;border:7px solid #0E0E10;border-radius:36px;overflow:hidden;background:#000;margin-bottom:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
   .m-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  /* the Dynamic Island, sized to match the one in vuelta's screenshot (it scales with the screen's height) */
+  .m-shot{position:relative}
+  .m-shot:not(.bl)::after{content:"";position:absolute;top:1.6%;left:50%;height:4.2%;aspect-ratio:3.4;transform:translateX(-50%);border-radius:99px;background:#000;pointer-events:none}
   .m-shot.bl{aspect-ratio:auto;border-radius:16px;width:min(300px,80vw)}
   .m-shot.bl .bl-panel{width:100%;padding:20px 18px}
   .hero-apps{gap:10px}
